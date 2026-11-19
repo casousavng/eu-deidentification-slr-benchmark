@@ -1,0 +1,177 @@
+{
+  "cohort": {
+    "n_total": 4000,
+    "n_train": 2000,
+    "n_test": 2000,
+    "minority_fraction": 0.131,
+    "feature_dim_expanded": 243,
+    "batch_size": 64,
+    "steps": 300,
+    "clip_c": 1.0,
+    "delta": 0.0001,
+    "seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ]
+  },
+  "experiment_1_qi_linkage": {
+    "dimensional_collapse": [
+      {
+        "d": 2,
+        "label": "d=2 (Age, Sex)",
+        "uniqueness_pct": 0.03,
+        "mean_reid_risk": 0.036,
+        "k5_unsuppressed_pct": 99.42
+      },
+      {
+        "d": 3,
+        "label": "d=3 (+NUTS-3 Region)",
+        "uniqueness_pct": 27.23,
+        "mean_reid_risk": 0.5425,
+        "k5_unsuppressed_pct": 8.22
+      },
+      {
+        "d": 4,
+        "label": "d=4 (+Admission Month)",
+        "uniqueness_pct": 93.28,
+        "mean_reid_risk": 0.966,
+        "k5_unsuppressed_pct": 0.0
+      },
+      {
+        "d": 5,
+        "label": "d=5 (+Primary ICD-10)",
+        "uniqueness_pct": 99.7,
+        "mean_reid_risk": 0.9985,
+        "k5_unsuppressed_pct": 0.0
+      },
+      {
+        "d": 6,
+        "label": "d=6 (+Comorbidity Code)",
+        "uniqueness_pct": 100.0,
+        "mean_reid_risk": 1.0,
+        "k5_unsuppressed_pct": 0.0
+      }
+    ],
+    "generalized_k_anonymity_d6": {
+      "k=3": {
+        "suppression_pct": 75.12,
+        "retained_pct": 24.88
+      },
+      "k=5": {
+        "suppression_pct": 98.0,
+        "retained_pct": 2.0
+      },
+      "k=10": {
+        "suppression_pct": 100.0,
+        "retained_pct": 0.0
+      }
+    }
+  },
+  "experiment_2_dpsgd_tradeoff": [
+    {
+      "label": "Non-DP (eps=inf)",
+      "target_eps": null,
+      "exact_eps": null,
+      "sigma": 0.0,
+      "opt_alpha": null,
+      "delta": 0.0001,
+      "test_auroc_mean": 0.7769,
+      "test_auroc_sd": 0.0045,
+      "maj_auroc_mean": 0.7555,
+      "min_auroc_mean": 0.897,
+      "fairness_gap_mean": -0.1414,
+      "fairness_gap_sd": 0.0081,
+      "mia_auroc_mean": 0.5342,
+      "mia_min_auroc_mean": 0.5059,
+      "mia_min_auroc_sd": 0.0072
+    },
+    {
+      "label": "eps=10.0",
+      "target_eps": 10.0,
+      "exact_eps": 10.0,
+      "sigma": 0.696,
+      "opt_alpha": 3,
+      "delta": 0.0001,
+      "test_auroc_mean": 0.785,
+      "test_auroc_sd": 0.0021,
+      "maj_auroc_mean": 0.7982,
+      "min_auroc_mean": 0.6907,
+      "fairness_gap_mean": 0.1074,
+      "fairness_gap_sd": 0.0145,
+      "mia_auroc_mean": 0.5264,
+      "mia_min_auroc_mean": 0.5244,
+      "mia_min_auroc_sd": 0.0075
+    },
+    {
+      "label": "eps=3.0",
+      "target_eps": 3.0,
+      "exact_eps": 3.0,
+      "sigma": 1.188,
+      "opt_alpha": 7,
+      "delta": 0.0001,
+      "test_auroc_mean": 0.7797,
+      "test_auroc_sd": 0.0035,
+      "maj_auroc_mean": 0.7938,
+      "min_auroc_mean": 0.6798,
+      "fairness_gap_mean": 0.114,
+      "fairness_gap_sd": 0.0204,
+      "mia_auroc_mean": 0.5251,
+      "mia_min_auroc_mean": 0.5246,
+      "mia_min_auroc_sd": 0.0097
+    },
+    {
+      "label": "eps=1.0",
+      "target_eps": 1.0,
+      "exact_eps": 1.0,
+      "sigma": 2.652,
+      "opt_alpha": 19,
+      "delta": 0.0001,
+      "test_auroc_mean": 0.7558,
+      "test_auroc_sd": 0.0076,
+      "maj_auroc_mean": 0.7713,
+      "min_auroc_mean": 0.6444,
+      "fairness_gap_mean": 0.1269,
+      "fairness_gap_sd": 0.0351,
+      "mia_auroc_mean": 0.5214,
+      "mia_min_auroc_mean": 0.5242,
+      "mia_min_auroc_sd": 0.0163
+    },
+    {
+      "label": "eps=0.5",
+      "target_eps": 0.5,
+      "exact_eps": 0.5,
+      "sigma": 4.989,
+      "opt_alpha": 37,
+      "delta": 0.0001,
+      "test_auroc_mean": 0.7109,
+      "test_auroc_sd": 0.0143,
+      "maj_auroc_mean": 0.7265,
+      "min_auroc_mean": 0.6016,
+      "fairness_gap_mean": 0.125,
+      "fairness_gap_sd": 0.0477,
+      "mia_auroc_mean": 0.5168,
+      "mia_min_auroc_mean": 0.5235,
+      "mia_min_auroc_sd": 0.0237
+    },
+    {
+      "label": "eps=0.2",
+      "target_eps": 0.2,
+      "exact_eps": 0.2,
+      "sigma": 12.105,
+      "opt_alpha": 96,
+      "delta": 0.0001,
+      "test_auroc_mean": 0.6168,
+      "test_auroc_sd": 0.023,
+      "maj_auroc_mean": 0.6286,
+      "min_auroc_mean": 0.5385,
+      "fairness_gap_mean": 0.0901,
+      "fairness_gap_sd": 0.0567,
+      "mia_auroc_mean": 0.5092,
+      "mia_min_auroc_mean": 0.518,
+      "mia_min_auroc_sd": 0.0294
+    }
+  ]
+}
