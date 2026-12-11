@@ -1,0 +1,652 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{dblfloatfix}
+\usepackage{placeins}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\renewcommand{\dblfloatpagefraction}{0.82}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\begin{document}
+
+\title{De-identification in Modern European Data Governance: A Systematic Literature Review (2021--2026)}
+
+\author{\IEEEauthorblockN{Carlos Andr\'e Sousa, Miguel \^Angelo Magalh\~aes, and Pedro Carneiro}\\
+\IEEEauthorblockA{Polytechnic Institute Gaya (ISPGAYA)\\
+Vila Nova de Gaia, Portugal\\
+Email: \{carlos, ispg2021103166, pedro.carneiro\}@ispgaya.pt}
+}
+
+\maketitle
+
+\begin{abstract}
+Balancing personal data protection with analytical utility in machine learning and data sharing remains a central engineering and compliance challenge in the European Union. While the GDPR draws a binary boundary between personal and anonymized data, CJEU jurisprudence in \textit{Breyer} (C-582/14) and \textit{EDPS v. SRB} (T-557/20; C-413/23 P) frames identifiability as perspective- and recipient-relative, tied to key custody and realistic re-identification channels. Regulation (EU) 2024/1689 (EU AI Act, as amended by the July 2026 Digital Omnibus on AI, Regulation (EU) 2026/1744), Directive (EU) 2022/2555 (NIS2), and the European Health Data Space (EHDS) reinforce this regime with explicit mandates for cryptographic controls, pseudonymization, isolated testing environments, and bias auditing under Article 4a (formerly Article 10(5)), operationalized via ISO/IEC 27001:2022, standalone ISO/IEC 27701:2025, 20889, and 42001. Following PRISMA 2020 across Crossref, OpenAlex, PubMed, and targeted DOI seeding, this review synthesizes 29 EU-aligned peer-reviewed journal studies (2021--2026), contrasting legal identifiability tests against Differential Privacy, syntactic models, and synthetic data. Pairing an EHDS healthcare case study with a reproducible dual-cohort benchmark---a synthetic EHDS cohort ($N=4{,}000$) and real \textit{Diabetes 130-US Hospitals} EHRs ($N=69{,}569$ unique patients)---we quantify quasi-identifier collapse, separate clipping from DP-SGD noise via ablation, audit leakage with 64-shadow online LiRA, and test DP-synthetic bias auditing under AI Act Article 4a(1)(a).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Anonymization, Pseudonymization, GDPR, EU AI Act, NIS2 Directive, ISO/IEC 27701, ISO/IEC 20889, Differential Privacy, Healthcare AI, Systematic Literature Review.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{F}{or} decades, European data protection law operated under a strict binary classification: information is categorized either as personal data, subject to comprehensive statutory obligations, or as non-personal data, falling entirely outside data protection regulation \cite{GDPR2016, Weitzenboeck2022_ipac008, Peng2026_ipag002}.
+
+In contemporary distributed computing architectures, this boundary has become increasingly difficult to sustain. High-dimensional feature spaces, accessible auxiliary datasets, and sophisticated inference techniques demonstrate that isolated removal of direct identifiers rarely guarantees anonymity in practice. Empirical studies repeatedly confirm that de-identified datasets remain vulnerable to re-identification through statistical correlation and linkage attacks \cite{Ekramifard2026_s10207_026_0, BenHamida2023_s11042_023_1}.
+
+The General Data Protection Regulation (GDPR) \cite{GDPR2016} formalizes two primary identity governance mechanisms. Under Article 4(5), pseudonymization separates personal records from direct identifiers by substituting pseudonyms, cryptographic hashes, or randomized tokens, storing matching keys under distinct administrative and technical controls. Recital 26 clarifies that pseudonymized data remains legally personal data. Even so, pseudonymization provides vital operational utility across data protection by design (Art. 25), security of processing (Art. 32), breach notification mitigation (Art. 34), and scientific research privileges (Art. 89) \cite{Marjanov2023_popets_2023_, EDPB2025_G01}. In contrast, anonymization under Recital 26 demands that data no longer relate to an identifiable natural person, evaluating all objective factors and methods reasonably likely to be used by an adversary. Properly anonymized records fall permanently outside the scope of the GDPR.
+
+Delineating where pseudonymization terminates and genuine anonymization begins constitutes a primary regulatory tension. While European data protection authorities historically applied the rigorous tripartite criteria of Article 29 Working Party Opinion 05/2014 (WP216) \cite{WP29_2014_WP216}---and more recently reinforced stringent boundaries through EDPB Opinion 28/2024 on AI models \cite{EDPB2024_Op28} and EDPB Guidelines 01/2025 on Pseudonymisation (adopted for public consultation in January 2025, introducing the operational concept of a \textit{pseudonymisation domain}) \cite{EDPB2025_G01}---judicial rulings have articulated a more nuanced, perspective-dependent framework \cite{Weitzenboeck2022_ipac008, StallaBourdillon2025_err, CJEU_Breyer2016}. In April 2023, the General Court held in Case T-557/20 (\textit{SRB v. EDPS}) \cite{GC_SRB2023} that identifiability had to be assessed from the standpoint of the specific data recipient. On appeal in Case C-413/23 P (\textit{EDPS v. SRB}, 4 September 2025), the CJEU First Chamber set aside the General Court's judgment, affirming that pseudonymized data remains personal data for the transmitting controller (who must fulfill transparency duties at collection under Regulation (EU) 2018/1725 \cite{Reg2018_1725}), while simultaneously clarifying that such data is not automatically personal in all circumstances for a third-party recipient lacking keys or reasonable lawful and practical means of re-identification \cite{CJEU_EDPS_SRB2025, Jawed2026_ipag011, Mannekens2026_gplr2026004}.
+
+This regulatory domain sits within a broader European data-governance architecture encompassing the Data Governance Act (Regulation (EU) 2022/868) \cite{DGA2022}, the Data Act (Regulation (EU) 2023/2854) \cite{DataAct2023}, and the ePrivacy Directive (2002/58/EC) \cite{ePrivacy2002}---all applying without prejudice to the GDPR---and has expanded decisively through recent AI and cybersecurity statutes. Regulation (EU) 2024/1689 (EU AI Act) \cite{EUAIAct2024}, as amended by the Digital Omnibus on AI (Regulation (EU) 2026/1744, published 24 July 2026 and in force since 27 July 2026) \cite{DigitalOmnibusAI2026}, mandates stringent governance for high-risk AI models; its consolidated Article 4a (which replaced and broadened former Article 10(5)) permits providers and deployers of high-risk, general, and general-purpose AI systems to process sensitive demographic and health data strictly for bias detection and correction, provided robust pseudonymization, synthetic modeling, and isolated testing environments are enforced \cite{Holtz2026_17579961_202, vanBekkum2025_clsr, Gruchaa2025_ulbo5448, Drouard2024_4}. Meanwhile, Directive (EU) 2022/2555 (NIS2) \cite{NIS2_2022} governs essential infrastructure entities, requiring under Article 21(2)(h) formal policies and procedures regarding the use of cryptography and, where appropriate, encryption to limit security incident impact \cite{Teichmann2025_s43439_025_0, Parlov2025_211823, Boggini2024_clsr}. International engineering standards, including ISO/IEC 20889, 27001, 27701, and 42001 \cite{ISO20889_2018, ISO27001_2022, ISO27701_2025, ISO42001_2023}, offer the technical specifications necessary to operationalize these legal obligations \cite{Fal2021_s10559_021_0, Nwankwo2022_electronics, Suorsa2024_19393555_202}.
+
+Existing scholarship frequently examines cryptographic algorithms or statutory interpretations in isolation. This systematic literature review bridges that divide by analyzing how formal privacy mechanisms align with European judicial thresholds, emergent AI and cybersecurity directives, and ISO/IEC engineering controls. Based on a multi-database PRISMA 2020 review of 29 EU-aligned peer-reviewed journal studies published between 2021 and 2026, this paper delivers five principal contributions:
+\begin{enumerate}
+    \item A multi-database PRISMA 2020 corpus (Crossref, OpenAlex, PubMed, and targeted seeding) of 29 EU-aligned peer-reviewed journal studies from 2021 to 2026 with itemized full-text exclusions and per-study quality appraisal;
+    \item A critical evaluation of absolute versus relative identifiability following CJEU jurisprudence in \textit{Breyer} and \textit{EDPS v. SRB} alongside the EDPB Guidelines 01/2025 consultation draft;
+    \item A technical synthesis of mathematical privacy guarantees, contrasting Differential Privacy, syntactic models, and generative synthetic data against GDPR Recital 26, EDPB Opinion 28/2024, and EU AI Act Art. 4a (formerly Art. 10(5));
+    \item An operational mapping aligning NIS2 Art. 21, standalone ISO/IEC 27701:2025 Annex A controls (with legacy 2019 cross-references), and ISO/IEC 42001:2023 with GDPR and AI Act mandates;
+    \item A healthcare and EHDS case study paired with a reproducible dual-cohort empirical benchmark (controlled synthetic EHDS cohort and real \textit{Diabetes 130-US Hospitals} EHR records) quantifying quasi-identifier collapse, clipping-only vs. DP-SGD fairness erosion, and online LiRA privacy auditing, plus an operational workflow for practitioners.
+\end{enumerate}
+
+\section{Research Methodology}
+This systematic literature review was conducted in accordance with the PRISMA 2020 statement (\textit{Preferred Reporting Items for Systematic Reviews and Meta-Analyses}).
+
+\subsection{Research Questions}
+Four research questions guided the investigation:
+\begin{itemize}
+    \item \textbf{RQ1 (Jurisprudential Boundaries)}: How do European judicial decisions, particularly \textit{Breyer} and \textit{EDPS v. SRB}, define identifiability, and how does this affect the boundary between pseudonymization and anonymization?
+    \item \textbf{RQ2 (Technical Guarantees)}: What mathematical protection do Differential Privacy, $k$-anonymity, and synthetic data provide, and how do they align with the irreversibility standard of GDPR Recital 26?
+    \item \textbf{RQ3 (Regulatory Convergence)}: What specific technical requirements do the EU AI Act (Art. 4a, formerly Art. 10(5), as amended by Reg. (EU) 2026/1744) and the NIS2 Directive (Art. 21) establish for de-identified data in high-risk operational settings?
+    \item \textbf{RQ4 (Standardization Alignment)}: How do international engineering standards, including ISO/IEC 27001, 27701, 20889, and 42001, operationalize statutory privacy mandates into verifiable system controls?
+\end{itemize}
+
+\subsection{Multi-Database Search Strategy and Metadata Querying}
+To overcome single-source retrieval bias, systematic literature harvesting was executed on 19 November 2026 across three complementary scholarly indexes: (1) the \textbf{Crossref REST API} (\texttt{api.crossref.org/works}, \texttt{rows=25} per query), indexing DOI-registered journal articles across IEEE, Springer Nature, Elsevier, Oxford University Press, Cambridge University Press, Taylor \& Francis, MDPI, and De Gruyter; (2) the \textbf{OpenAlex REST API} (\texttt{api.openalex.org/works}, \texttt{per-page=25} per query), providing cross-disciplinary citation-graph coverage of legal, computer science, and medical venues; and (3) \textbf{PubMed / NCBI E-utilities} (\texttt{retmax=30} across three clinical/EHDS queries), queried to screen dedicated biomedical venues for Section~VIII. The review protocol was specified a priori (not externally preregistered on PROSPERO/OSF) and its PRISMA 2020 item mapping is archived alongside the retrieval scripts.
+
+The conceptual search formulation combined technical privacy techniques ($\mathcal{T}$), statutory instruments and judicial terms ($\mathcal{R}$), and international standardization identifiers ($\mathcal{S}$) through $(\mathcal{T} \land \mathcal{R}) \lor (\mathcal{T} \land \mathcal{S}) \lor (\mathcal{R} \land \mathcal{S})$. Fifteen structured queries were executed across Crossref and OpenAlex (filtered to archival journal articles published 1 January 2021--3 November 2026), supplemented by three biomedical queries in PubMed:
+{\raggedright\footnotesize
+\begin{itemize}
+    \item \textit{RQ1 (Q1--Q4):} \texttt{("anonymization" OR "pseudonymization") GDPR "identifiability"}; \texttt{GDPR "anonymization" "re-identification" risk}; \texttt{pseudonymization "GDPR" "data protection" "technical measures"}; \texttt{"test of identifiability" GDPR "Breyer"}.
+    \item \textit{RQ2 (Q5--Q8):} \texttt{"differential privacy" GDPR compliance legal}; \texttt{synthetic data "anonymization" GDPR privacy}; \texttt{"k-anonymity" "differential privacy" GDPR "de-identification"}; \texttt{"ISO/IEC 20889" de-identification anonymization}.
+    \item \textit{RQ3 (Q9--Q11):} \texttt{"AI Act" GDPR anonymization pseudonymization}; \texttt{"EU AI Act" "privacy-preserving" machine learning}; \texttt{"AI Act" "synthetic data" "bias detection"}.
+    \item \textit{RQ4 (Q12--Q15):} \texttt{"NIS2" pseudonymization encryption cybersecurity}; \texttt{"NIS2" "ISO/IEC 27001" "data protection"}; \texttt{"ISO/IEC 27701" "GDPR" pseudonymization "privacy information management"}; \texttt{"ISO/IEC 27559" de-identification privacy framework}.
+    \item \textit{PubMed Clinical/EHDS (P1--P3):} \texttt{(GDPR OR EHDS OR "European Health Data Space") AND (anonymization OR pseudonymization OR de-identification)}; \texttt{("differential privacy" OR "synthetic data") AND (clinical OR healthcare) AND (GDPR OR re-identification)}; \texttt{("EU AI Act" OR "AI Act") AND (healthcare OR medical) AND (privacy OR GDPR)}.
+\end{itemize}}
+To capture landmark post-\textit{EDPS v. SRB} legal analyses and PET benchmarks missed by relevance-ranked API windows---acknowledging that the Crossref \texttt{query=} endpoint applies tokenized relevance scoring rather than strict nested Boolean parsing (unlike PubMed E-utilities) and that top-25/top-30 API retrieval caps trade exhaustive recall for precision---database harvesting was complemented by a parallel PRISMA 2020 ``other methods'' branch consisting of targeted DOI seeding and citation chasing. The retrieval script and raw multi-database metadata snapshot are openly archived at \url{https://tinyurl.com/269besda}.
+
+\subsection{Inclusion and Exclusion Criteria}
+Four inclusion criteria were systematically enforced: (IC1) published between 1 January 2021 and 3 November 2026 (including peer-reviewed archival journal articles with definitive DOIs issued up to the 3 November 2026 census cut-off); (IC2) confirmed peer-reviewed status in archival journals (note that flagship computer-security and machine learning conference proceedings are excluded from the 29-study journal tally to maintain venue uniformity across legal and technical disciplines, while foundational conference benchmarks are cited separately for mathematical definitions, DP fairness, and MIA auditing); (IC3) substantive technical or legal examination of de-identification, pseudonymization, or related regulatory requirements grounded in European Union data governance or ISO/IEC standards; and (IC4) formal publication by recognized academic publishers with definitive digital object identifiers (DOIs).
+
+Publications were excluded based on four criteria: (EC1) non-peer-reviewed materials, including preprints (SSRN, arXiv, medRxiv), working papers, commercial white papers, and editorial commentaries; (EC2) articles mentioning data protection or privacy only tangentially without substantive technical or legal analysis; (EC3) algorithmic studies focusing solely on computational efficiency without assessing privacy bounds, re-identification risks, or regulatory governance; and (EC4) region-specific studies anchored exclusively in non-EU legal systems without substantive European governance transferability.
+
+\subsection{Quality Appraisal and Risk of Bias}
+Because the review synthesizes heterogeneous legal-doctrinal and technical-empirical literature, candidate studies were appraised qualitatively by study design rather than through a uniform numerical threshold. Screening and full-text eligibility appraisal were conducted independently by two authors against IC1--IC4 and EC1--EC4, with any inclusion or classification disagreements resolved through structured consensus arbitration with the third author (without computing a retrospective numerical inter-rater Cohen's $\kappa$, noted as an internal-validity limitation in Section~X.B). Legal, regulatory, and standardization studies (Clusters C1, C3, and C4) were evaluated for statutory grounding in EU instruments (GDPR, EU AI Act, NIS2, EHDS) or ISO/IEC standards and analytical rigor regarding identifiability or governance controls. Technical PET and NLP studies (Cluster C2) were evaluated for explicit threat-model specification (e.g., membership inference or re-identification) and formal or empirical privacy evaluation ($\epsilon, \delta, k$, or masking metrics). Each included study received a qualitative appraisal rating across three design-specific sub-criteria (statutory/ISO grounding, threat-model or methodological rigor, and EU governance transferability): \textit{High} ($n=23$, flagship peer-reviewed venue satisfying all three sub-criteria) or \textit{Mod.} ($n=6$, regional or broad-scope venue or partial/contested technical evaluation), reported per study in Table~\ref{tab:corpus_overview}. A qualitative sensitivity check confirmed that excluding all six \textit{Mod.} studies leaves every answer to RQ1--RQ4 and all four structural tensions unchanged (in particular, Pavliv's contested DLT crypto-shredding proposal \cite{Pavliv2024_csn2024_02_1} is already bounded by EDPB Guidelines 02/2025 v2.0 \cite{EDPB2025_G02}). Studies failing baseline regulatory grounding or verifiable privacy evaluation were excluded during eligibility assessment.
+
+\subsection{Data Extraction and Synthesis Protocol}
+Included publications were categorized by thematic cluster, provenance branch (multi-database vs. targeted DOI seeding), qualitative appraisal rating, extracted de-identification mechanism and target domain, and mapped to RQ1--RQ4 in Table~\ref{tab:corpus_overview}, with extracted quantitative parameters for Cluster~C2 synthesized in Table~\ref{tab:c2_synthesis}. For thematic narrative synthesis across Sections~III--VI, qualitative and technical attributes were extracted as applicable to each study type: de-identification or pseudonymization mechanism, formal privacy parameters or threat models (for technical studies), statutory or ISO/IEC provisions (for legal and governance studies), and target application domain. For bibliographic clarity, the 74 references cited in this paper comprise three distinct groups: (i) the 29 peer-reviewed SLR corpus studies (2021--2026) cataloged in Table~\ref{tab:corpus_overview}, (ii) 15 foundational mathematical, DP-ML engineering, fairness-mitigation, MIA/LiRA auditing, and clinical benchmark works (2002--2023) cited outside the SLR tally, and (iii) 30 primary EU legislative, judicial, supervisory (WP29/EDPB/ENISA), and ISO/IEC normative instruments.
+
+\subsection{PRISMA Selection Process and Corpus Distribution}
+The PRISMA 2020 dual-branch selection workflow is illustrated in Fig.~\ref{fig:prisma_flow}. In the automated multi-database branch, 15 Crossref queries ($n = 375$), 15 OpenAlex queries ($n = 321$), and 3 PubMed clinical queries ($n = 90$) retrieved $n = 786$ candidate records across the 2021--2026 window. Cross-database and cross-query DOI deduplication removed $n = 179$ duplicates, retaining $n = 607$ unique records ($87$ indexed via PubMed) for title, abstract, and venue metadata screening. Screening excluded $n = 531$ records failing domain, preprint, or jurisdictional criteria, advancing $n = 76$ database records ($71$ passing automated title/venue keyword pairing plus $5$ EU-aligned records retained on manual title/abstract review: one Spanish-language study \cite{ViguriCordero2021_idp_v0i33_37} and four English-language studies \cite{Mrovsk2025_jazcas_2025_, Teichmann2025_s43439_025_0, Parlov2025_211823, Fal2021_s10559_021_0} lacking automated title-keyword co-occurrence) to full-text eligibility evaluation. During full-text eligibility and quality appraisal, $n = 53$ database records were excluded across six itemized reasons (PRISMA 2020 Item 16a): tangential privacy scope or insufficient de-identification depth (EC2, $n = 24$), failure to meet IC4 venue/publisher standards including predatory outlets ($n = 9$), pure system/computational efficiency without privacy bounds (EC3, $n = 8$), non-EU jurisdictional scope (EC4, $n = 5$), non-journal/conference/repository format (EC1/IC2, $n = 4$), and duplicate or companion DOIs ($n = 3$), retaining $n = 23$ database-harvested journal studies. Notably, although PubMed returned $87$ unique biomedical records ($2$ passing screening), $0$ PubMed-sourced records survived full-text EU de-identification eligibility; all $23$ database-retained studies originated from Crossref and/or OpenAlex (which nevertheless captured our clinical EHR and medical AI studies \cite{Peng2026_ipag002, Johann2025_ehjdh, Niemiec2026_jlb, Bontridder2026_5}).
+
+In parallel, under the PRISMA 2020 ``identification via other methods'' branch, $n = 12$ unique non-database records were identified via targeted DOI seeding and citation chasing (covering post-\textit{EDPS v. SRB} legal commentaries, PoPETs, DP-CGAN/MIA benchmarks, and EU certification schemes). All $n = 12$ candidates underwent identical full-text appraisal against IC1--IC4 and EC1--EC4; $n = 6$ were excluded (non-journal/conference proceedings: $n = 4$; topical redundancy: $n = 2$), retaining $n = 6$ targeted seeded journal studies (explicitly flagged in Table~\ref{tab:corpus_overview}). Merging both branches yields the final synthesized corpus of $n = 29$ EU-aligned peer-reviewed journal publications ($23$ multi-database $+$ $6$ targeted DOI seeding).
+
+As shown in Fig.~\ref{fig:corpus_trend}, the chronological distribution demonstrates an accelerating research trajectory: 2021 ($n=2$), 2022 ($n=2$), 2023 ($n=2$), 2024 ($n=4$), 2025 ($n=10$), and 2026 ($n=9$, through 3 November). Approximately $65.5\%$ ($19/29$) of the corpus appeared after 2024, directly driven by the enactment of the EU AI Act, EHDS adoption, and national NIS2 transposition deadlines. Thematically, publications distribute across four aligned clusters: Legal Foundations and Identifiability (C1: $n=5$), PETs, NLP Masking, and Mathematical Bounds (C2: $n=6$), EU AI Act Governance and Bias (C3: $n=9$), and NIS2, Lifecycle Governance, and ISO/IEC Frameworks (C4: $n=9$).
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+    node distance=0.45cm and 0.45cm,
+    hdr/.style={rectangle, draw=blue!70!black, fill=blue!14, rounded corners=1.5pt, minimum height=0.55cm, font=\scriptsize\bfseries, align=center},
+    box/.style={rectangle, draw=black!80, fill=blue!5, rounded corners=1.5pt, text width=4.05cm, minimum height=0.72cm, font=\scriptsize, align=center},
+    sidebox/.style={rectangle, draw=black!70, fill=red!6, rounded corners=1.5pt, text width=3.95cm, minimum height=0.72cm, font=\scriptsize, align=center},
+    mergebox/.style={rectangle, draw=blue!80!black, fill=green!8, thick, rounded corners=2pt, text width=9.4cm, minimum height=0.72cm, font=\scriptsize, align=center},
+    arrow/.style={-{Stealth[scale=0.85]}, thick, color=black!80}
+]
+% Branch headers
+\node[hdr, text width=8.45cm] (h1) at (2.18, 0) {Identification via databases (Crossref, OpenAlex, PubMed)};
+\node[hdr, text width=7.55cm] (h2) at (10.75, 0) {Identification via other methods (DOI seeding)};
+
+% Left branch (Multi-Database)
+\node[box] (id1) at (0, -1.02) {\textbf{Records identified ($n = 786$)}\\ Crossref (375), OpenAlex (321), PubMed (90)};
+\node[sidebox] (dup1) at (4.42, -1.02) {\textbf{Duplicates removed ($n = 179$)}\\ Cross-DB \& cross-query DOIs};
+
+\node[box] (scr1) at (0, -2.26) {\textbf{Records screened}\\ Title, abstract \& venue ($n = 607$)};
+\node[sidebox] (exscr1) at (4.42, -2.26) {\textbf{Records excluded ($n = 531$)}\\ Out of domain / preprints / EC4};
+
+\node[box] (elig1) at (0, -3.72) {\textbf{Reports assessed for eligibility}\\ Full-text evaluation ($n = 76$)};
+\node[sidebox, align=left] (exelig1) at (4.42, -3.72) {\centering\textbf{Reports excluded ($n = 53$)}\\[-1pt] \tiny EC2 tangential/depth ($n=24$); IC4 venue ($n=9$); EC3 efficiency only ($n=8$); EC4 non-EU ($n=5$); EC1/IC2 non-journal ($n=4$); dup.\ DOI ($n=3$)};
+
+\node[box] (inc1) at (0, -5.05) {\textbf{Database studies retained}\\ ($n = 23$)};
+
+% Right branch (Other methods: Targeted DOI seeding)
+\node[box, text width=3.55cm] (id2) at (8.88, -1.02) {\textbf{Records identified}\\ Targeted DOI seeding \& citation chasing (non-DB, $n = 12$)};
+
+\node[box, text width=3.55cm] (elig2) at (8.88, -3.72) {\textbf{Reports assessed for eligibility}\\ Full-text evaluation ($n = 12$)};
+\node[sidebox, text width=3.35cm] (exelig2) at (12.82, -3.72) {\textbf{Reports excluded ($n = 6$)}\\ Non-journal/conf. ($n=4$);\\ topical redundancy ($n=2$)};
+
+\node[box, text width=3.55cm] (inc2) at (8.88, -5.05) {\textbf{Seeded studies retained}\\ ($n = 6$)};
+
+% Merged Included
+\node[mergebox] (total) at (4.45, -6.22) {\textbf{Total EU-Aligned Studies Included in Synthesis ($n = 29$)}\\ 23 Multi-Database (Crossref/OpenAlex/PubMed) + 6 Targeted DOI Seeding (Table~\ref{tab:corpus_overview})};
+
+% Arrows Left
+\draw[arrow] (id1) -- (dup1);
+\draw[arrow] (id1) -- (scr1);
+\draw[arrow] (scr1) -- (exscr1);
+\draw[arrow] (scr1) -- (elig1);
+\draw[arrow] (elig1) -- (exelig1);
+\draw[arrow] (elig1) -- (inc1);
+
+% Arrows Right
+\draw[arrow] (id2) -- (elig2);
+\draw[arrow] (elig2) -- (exelig2);
+\draw[arrow] (elig2) -- (inc2);
+
+% Merge arrows
+\draw[arrow] (inc1.south) |- ($(total.north) + (-2.0, 0.25)$) -- ($(total.north) + (-2.0, 0)$);
+\draw[arrow] (inc2.south) |- ($(total.north) + (2.0, 0.25)$) -- ($(total.north) + (2.0, 0)$);
+\end{tikzpicture}
+\caption{PRISMA 2020 dual-branch flow diagram reconciling multi-database retrieval across Crossref, OpenAlex, and PubMed ($n=23$ retained, with itemized full-text exclusions per Item~16a) and parallel targeted DOI seeding ($n=6$ retained) into the final EU-aligned corpus of $n=29$ peer-reviewed journal studies.}
+\label{fig:prisma_flow}
+\end{figure*}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.82, every node/.style={font=\scriptsize}]
+\draw[thick, -{Stealth[scale=0.8]}] (0,0) -- (6.6,0) node[right] {Year};
+\draw[thick, -{Stealth[scale=0.8]}] (0,0) -- (0,3.7) node[above] {Count ($n$)};
+
+\node[left] at (-0.1,0) {0};
+\foreach \y/\val in {0.6/2, 1.2/4, 1.8/6, 2.4/8, 3.0/10, 3.6/12} {
+    \draw[gray!25] (0,\y) -- (6.3,\y);
+    \draw (0,\y) -- (-0.1,\y) node[left] {\val};
+}
+
+\draw[fill=blue!30, draw=blue!70!black] (0.4,0) rectangle (1.0,0.6) node[above] at (0.7,0.6) {2};
+\node[below] at (0.7,-0.05) {2021};
+
+\draw[fill=blue!30, draw=blue!70!black] (1.4,0) rectangle (2.0,0.6) node[above] at (1.7,0.6) {2};
+\node[below] at (1.7,-0.05) {2022};
+
+\draw[fill=blue!30, draw=blue!70!black] (2.4,0) rectangle (3.0,0.6) node[above] at (2.7,0.6) {2};
+\node[below] at (2.7,-0.05) {2023};
+
+\draw[fill=blue!30, draw=blue!70!black] (3.4,0) rectangle (4.0,1.2) node[above] at (3.7,1.2) {4};
+\node[below] at (3.7,-0.05) {2024};
+
+\draw[fill=blue!75, draw=blue!90!black] (4.4,0) rectangle (5.0,3.0) node[above] at (4.7,3.0) {\textbf{10}};
+\node[below] at (4.7,-0.05) {\textbf{2025}};
+
+\draw[fill=blue!75, draw=blue!90!black] (5.4,0) rectangle (6.0,2.7) node[above] at (5.7,2.7) {\textbf{9}};
+\node[below] at (5.7,-0.05) {\textbf{2026*}};
+
+% Compact color legend (clear of 2025/2026 bars)
+\draw[fill=blue!30, draw=blue!70!black] (0.25, 3.22) rectangle (0.55, 3.44);
+\node[right, font=\tiny] at (0.60, 3.33) {2021--2024 (pre-rollout)};
+\draw[fill=blue!75, draw=blue!90!black] (0.25, 2.86) rectangle (0.55, 3.08);
+\node[right, font=\tiny] at (0.60, 2.97) {2025--2026* (post-2024)};
+\end{tikzpicture}
+\caption{Temporal distribution of the 29 EU-aligned peer-reviewed corpus publications (2021--2026), distinguishing pre-rollout baselines (2021--2024, light blue) from the post-2024 regulatory surge (65.5\%, dark blue; *2026 census cut-off: 3 November 2026).}
+\label{fig:corpus_trend}
+\end{figure}
+
+\begin{table*}[t]
+\caption{Systematic Literature Review Corpus (2021--2026): 29 EU-Aligned Peer-Reviewed Journal Studies with Source Branch (DB vs. Seed), Qualitative Quality Appraisal (QA), and Realigned Clusters}
+\label{tab:corpus_overview}
+\centering
+\fontsize{5.8pt}{6.7pt}\selectfont
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{0.86}
+\begin{tabularx}{\textwidth}{p{2.05cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{2.65cm}ccc>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Citation} & \textbf{Title} & \textbf{Venue (Publisher)} & \textbf{Yr} & \textbf{Src} & \textbf{QA} & \textbf{Mechanism / Domain} & \textbf{Cluster / RQ} \\
+\midrule
+Weitzenboeck et al. \cite{Weitzenboeck2022_ipac008} & The GDPR and unstructured data: is anonymization possible? & \textit{Int. Data Privacy Law} (Oxford) & 2022 & DB & High & Risk-based anon. / Text NLP & C1: Legal Found. (RQ1) \\
+Jawed \& Girish R. \cite{Jawed2026_ipag011} & Who owns re-identification risk? Recipient-relative identifiability after \textit{EDPS v SRB} & \textit{Int. Data Privacy Law} (Oxford) & 2026 & Seed & High & Pseudonymization / EU data sharing & C1: Legal Found. (RQ1) \\
+Mannekens \cite{Mannekens2026_gplr2026004} & Case C-413/23 P, EDPS v. SRB: Reassessing the Role of Pseudonymization in Data Sharing? & \textit{Global Privacy Law Rev.} (Kluwer) & 2026 & Seed & High & Recipient-relative test / GDPR & C1: Legal Found. (RQ1) \\
+Stalla-Bourdillon \cite{StallaBourdillon2025_err} & Identifiability, as a Data Risk: Is a Uniform Approach to Anonymisation About to Emerge in the EU? & \textit{Eur. J. Risk Regul.} (Cambridge) & 2025 & DB & High & Risk-based identifiability / EU law & C1: Legal Found. (RQ1) \\
+Marjanov et al. \cite{Marjanov2023_popets_2023_} & Data Security on the Ground: Investigating Technical and Legal Requirements under the GDPR & \textit{Proc. Priv. Enhancing Technol.} (PETS) & 2023 & Seed & High & Crypto TOMs, Art. 32 / Empirical & C1: Legal-Tech. (RQ1) \\
+Peng \& Chen \cite{Peng2026_ipag002} & Anonymization in healthcare AI under GDPR: measurable privacy protection and global implications & \textit{Int. Data Privacy Law} (Oxford) & 2026 & DB & High & Formal DP, SPE / Healthcare AI & C2: PETs \& Bounds (RQ2) \\
+Li \& Yuan \cite{Li2026_inf_v50i8_12} & Evaluation of $k$-Anonymity, Centralized and Local DP, and Federated Learning for Big Data & \textit{Informatica} (Informatika) & 2026 & DB & Mod. & $k$-anon., CDP, LDP, FL / Big Data & C2: PETs \& Bounds (RQ2) \\
+Ekramifard et al. \cite{Ekramifard2026_s10207_026_0} & Protection of CGAN against membership inference attack using Differential Privacy & \textit{Int. J. Inf. Secur.} (Springer) & 2026 & Seed & High & DP-SGD, CGAN, MIA / Synthetic & C2: PETs \& Bounds (RQ2) \\
+Ben Hamida et al. \cite{BenHamida2023_s11042_023_1} & Assessment of data augmentation, dropout with L2 and DP against membership inference & \textit{Multimedia Tools Appl.} (Springer) & 2023 & Seed & High & DP, L2, dropout / MIA defense & C2: PETs \& Bounds (RQ2) \\
+Johann et al. \cite{Johann2025_ehjdh} & Anonymize or synthesize? Privacy-preserving methods for heart failure score analytics & \textit{Eur. Heart J. Digit. Health} (Oxford) & 2025 & DB & High & $k$-anon. vs. synthesis / Clinical & C2: PETs \& Bounds (RQ2) \\
+M{\'i}rovsk{\'y} et al. \cite{Mrovsk2025_jazcas_2025_} & MasKIT -- Anonymization and Pseudonymization of Czech Legal Texts & \textit{J. Linguistics} (De Gruyter) & 2025 & DB & Mod. & NER masking / EU legal texts & C2: PETs \& NLP (RQ2) \\
+Holtz \& Ledendal \cite{Holtz2026_17579961_202} & AI data governance -- overlaps between the AI Act and the GDPR & \textit{Law, Innov. \& Technol.} (Taylor \& Francis) & 2026 & DB & High & Ex Art. 10(5) / Art. 4a safeguards & C3: AI Act Interplay (RQ3) \\
+Beltr{\'a}n \cite{Beltrn2025_j_cose_2025_} & AI algorithms under scrutiny: GDPR, DSA, AI Act and CRA as pillars for security & \textit{Computers \& Security} (Elsevier) & 2025 & DB & High & PETs, CRA, NIS2 / EU AI security & C3: AI Act Interplay (RQ3) \\
+van Bekkum \cite{vanBekkum2025_clsr} & Using sensitive data to de-bias AI systems: Article 10(5) of the EU AI Act & \textit{Comput. Law Secur. Rev.} (Elsevier) & 2025 & DB & High & Bias exception / EU AI & C3: AI Act Interplay (RQ3) \\
+Niemiec et al. \cite{Niemiec2026_jlb} & Will the EU AI Act help to mitigate dataset bias in medical AI? & \textit{J. Law Biosci.} (Oxford) & 2026 & DB & High & Bias auditing, Art. 10 / Clinical AI & C3: AI Act Interplay (RQ3) \\
+Grucha{\l}a et al. \cite{Gruchaa2025_ulbo5448} & Harmonising risk assessments for high-risk AI systems under the GDPR and the AI Act & \textit{J. Data Prot. Priv.} (Henry Stewart) & 2025 & DB & High & DPIA + AI risk / High-risk AI & C3: AI Act Interplay (RQ3) \\
+Bontridder \cite{Bontridder2026_5} & AI Use in Medical Decision-Making Facing the GDPR and AI Act Human Oversight & \textit{J. AI Law Regul.} (Lexxion) & 2026 & DB & High & Human oversight / Medical AI & C3: AI Act Interplay (RQ3) \\
+Falelakis et al. \cite{Falelakis2026_info17040326} & Systemic Data Bias in Real-World AI: Technical Failures, Legal Gaps, Limits of AI Act & \textit{Information} (MDPI) & 2026 & DB & Mod. & Fairness vs. privacy / High-risk AI & C3: AI Act Interplay (RQ3) \\
+Laux \& Ruschemeier \cite{Laux2025_err_2025_100} & Automation Bias in the AI Act: Legal Implications of De-Biasing Human Oversight & \textit{Eur. J. Risk Regul.} (Cambridge) & 2025 & DB & High & De-biasing oversight / EU AI & C3: AI Act Interplay (RQ3) \\
+Drouard et al. \cite{Drouard2024_4} & The Interplay between the AI Act and the GDPR & \textit{J. AI Law Regul.} (Lexxion) & 2024 & DB & High & Sandboxes, Art. 59 / EU AI & C3: AI Act Interplay (RQ3) \\
+Teichmann \cite{Teichmann2025_s43439_025_0} & Cybersecurity of critical infrastructure in Europe: the NIS2 directive in focus & \textit{Int. Cybersecur. Law Rev.} (Springer) & 2025 & DB & High & NIS2 crypto, Art. 21 / Critical infra & C4: NIS2 \& ISO (RQ3/4) \\
+Parlov et al. \cite{Parlov2025_211823} & Supply Chain Security and AI Risk Governance under NIS2, CER, and CRA & \textit{Appl. Cybersecur. Internet Gov.} (NASK) & 2025 & DB & Mod. & Supply-chain crypto / NIS2, CRA & C4: NIS2 \& ISO (RQ3/4) \\
+Kuty{\l}owski \& Wechta \cite{Kutyowski2025_tyaf028} & Pseudonymization and reporters' protection by design in the EU whistleblower directive & \textit{J. Cybersecurity} (Oxford) & 2025 & DB & High & Crypto pseudonym. / Incident logs & C4: NIS2 \& ISO (RQ3/4) \\
+Boggini \cite{Boggini2024_clsr} & Reporting cybersecurity to stakeholders: A review of CSRD and the EU cyber legal framework & \textit{Comput. Law Secur. Rev.} (Elsevier) & 2024 & DB & High & NIS2, DORA, CSRD / EU governance & C4: NIS2 \& ISO (RQ3/4) \\
+Pavliv \cite{Pavliv2024_csn2024_02_1} & Anonymization of Data Using Blockchain Technology: Lifecycle Management under GDPR & \textit{Comput. Syst. Netw.} (Lviv Polytech.) & 2024 & DB & Mod. & Crypto-shredding / DLT lifecycle & C4: Lifecycle Gov. (RQ4) \\
+Nwankwo et al. \cite{Nwankwo2022_electronics} & Data Protection and Cybersecurity Certification Activities and Schemes in the Energy Sector & \textit{Electronics} (MDPI) & 2022 & Seed & Mod. & GDPR, ISO 27001/27701 / EU energy & C4: NIS2 \& ISO (RQ4) \\
+Fal' \cite{Fal2021_s10559_021_0} & Documentation in the ISO/IEC 27701 Standard & \textit{Cybern. Syst. Anal.} (Springer) & 2021 & DB & High & PIMS controls / ISO 27701 & C4: NIS2 \& ISO (RQ4) \\
+Viguri Cordero \cite{ViguriCordero2021_idp_v0i33_37} & Las normas ISO/IEC como mecanismos de responsabilidad proactiva en el RGPD & \textit{IDP. Rev. Internet, Der. Pol.} (UOC) & 2021 & DB & High & ISO accountability / GDPR Art. 24 & C4: NIS2 \& ISO (RQ4) \\
+Suorsa \& Helo \cite{Suorsa2024_19393555_202} & Information security failures identified and measured -- ISO/IEC 27001:2013 controls ranked on GDPR fines & \textit{Inf. Secur. J.} (Taylor \& Francis) & 2024 & DB & High & ISO 27001 vs. fines / EU DPA cases & C4: NIS2 \& ISO (RQ4) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Legal Foundations: Anonymization vs. Pseudonymization}
+\subsection{The GDPR Framework}
+The GDPR \cite{GDPR2016} is constructed around a clear legal threshold: data either identifies an individual or it does not. However, applying this distinction to digital architectures is complex in practice \cite{Weitzenboeck2022_ipac008, StallaBourdillon2025_err}.
+
+Article 4(5) GDPR defines pseudonymization as replacing direct identifiers with a pseudonym, token, or cryptographic hash, so that data cannot be attributed to a specific person without separate additional information. Recital 26 makes clear that pseudonymized data remains personal data under the law. Even though it does not exempt an organization from the GDPR, it fulfills vital operational functions: it supports privacy by design (Art. 25), counts as an approved security control (Art. 32), reduces the risk of having to notify individuals after a security incident (Art. 34), and enables scientific research projects under Article 89.
+
+Anonymization represents an irreversible state where individuals cannot be identified by any realistic means. Once a dataset is properly anonymized, European data protection rules stop applying. Recital 26 explains that assessing identifiability requires evaluating all objective factors, including the effort, budget, and computing capabilities an outside party might reasonably bring to bear. 
+
+In 2014, the Article 29 Working Party published Opinion 05/2014 (WP216) \cite{WP29_2014_WP216} and proposed an absolute tripartite test. Under WP216, genuine anonymization must prevent three distinct vulnerabilities: singling out (isolating a record in the dataset), linkability (connecting records across sources), and inference (deducing sensitive attributes from remaining data). If any of these three risks remains open, supervisory authorities treat the dataset as personal data \cite{Weitzenboeck2022_ipac008}. Over a decade later, this zero-risk doctrine has proven practically unachievable in high-dimensional datasets and modern machine learning pipelines \cite{Weitzenboeck2022_ipac008, Jawed2026_ipag011}. Nevertheless, supervisory guidance continues to enforce strict thresholds: in January 2025, the EDPB adopted Version 1.0 of Guidelines 01/2025 on Pseudonymisation \textit{for public consultation} \cite{EDPB2025_G01}---predating the CJEU's \textit{EDPS v. SRB} appeal judgment, with final post-consultation adoption still pending at the 3 November 2026 cut-off. The draft guidelines introduce the operational concept of a \textit{pseudonymisation domain} (a bounded technical and organizational context preventing actors inside it from accessing additional attribution information) while reiterating that pseudonymized data remains personal data whenever re-identification is feasible using additional information held by the controller or a third party, and recognizing pseudonymization as a key risk-mitigating measure for legitimate-interest balancing (Art. 6(1)(f)), compatible secondary research, and supplementary safeguards for international transfers. Operational guidance from the European Union Agency for Cybersecurity (ENISA) \cite{ENISA2021_pseudo} likewise frames pseudonymization within Data Protection Impact Assessments (DPIA, Article 35 GDPR) as a core risk-mitigating technical and organizational measure (TOM) rather than an automatic statutory exemption. Meanwhile, European courts have increasingly operationalized the risk-based standard of Recital 26 by examining whether a specific actor holds lawful, plausible, and proportionate means to re-identify individuals.
+
+\subsection{Judicial Evolution: Absolute vs. Relative Identifiability}
+A long-standing debate in European privacy law pits the absolute theory against the relative theory of identifiability \cite{Jawed2026_ipag011, Mannekens2026_gplr2026004}. Under the absolute view, if any party anywhere holds the key needed to re-identify an individual, the data remains personal for everyone. Under the relative view, identifiability depends on the practical capabilities and legal access available to the specific party holding the dataset.
+
+In \textit{Breyer} (Case C-582/14) \cite{CJEU_Breyer2016}, decided under Directive 95/46/EC, the CJEU examined whether dynamic IP addresses logged by a website operator constituted personal data when subscriber identity tables were held solely by the internet service provider. Because German law provided legal channels to obtain subscriber identities through competent authorities during cyberattacks, the Court classified the dynamic IPs as personal data for the website operator. Crucially, however, the CJEU ruled that data is not personal when identification is prohibited by law or practically impossible because it would require a disproportionate effort in time, cost, and manpower. That threshold was codified in Recital 26 of the GDPR.
+
+The relative doctrine was tested directly in Case T-557/20 (\textit{SRB v. EDPS}) \cite{GC_SRB2023} and its CJEU First Chamber appeal in Case C-413/23 P \cite{CJEU_EDPS_SRB2025, Jawed2026_ipag011, Mannekens2026_gplr2026004}. In April 2023, the General Court reviewed a dispute where the Single Resolution Board (SRB) replaced affected shareholder names with alphanumeric codes before sending their written comments to Deloitte. The SRB kept the decoding table, and Deloitte had neither technical access nor legal means to inspect it. When the EDPS found a breach on the ground that the SRB held the key, the General Court annulled the decision and ruled that identifiability had to be assessed from Deloitte's perspective.
+
+During the subsequent appeal before the Court of Justice (Case C-413/23 P, \textit{EDPS v. SRB}, First Chamber judgment of 4 September 2025, ECLI:EU:C:2025:645) \cite{CJEU_EDPS_SRB2025}, following the Opinion of Advocate General Spielmann, the CJEU set aside the General Court's judgment in Case T-557/20 and referred unresolved pleas back to the General Court. Formally, the dispute arose under Regulation (EU) 2018/1725 (the EU institutions' data protection regime) \cite{Reg2018_1725}; however, because Article 3(1) and Recital 16 of Regulation (EU) 2018/1725 mirror the exact identifiability wording of Article 4(1) and Recital 26 GDPR, legal doctrine treats the ruling as directly authoritative for GDPR controllers \cite{Jawed2026_ipag011, Mannekens2026_gplr2026004}. Two doctrinal holdings are decisive for engineering governance. First, overturning the General Court, the CJEU reaffirmed that personal opinions or views inherently ``relate to'' their author without requiring a separate inquiry into content, purpose, or effect. Second, the Court held that pseudonymized data remains personal data for the transmitting controller (the SRB) that retains the additional re-identification information, and that transparency duties under Article 15 of Regulation (EU) 2018/1725 must be assessed from the controller's perspective at the time of collection; simultaneously, the CJEU confirmed that pseudonymized data is not automatically personal data in all circumstances: for a third-party recipient lacking decryption keys and reasonable lawful or practical means of re-identification, the transmitted data may constitute non-personal data from that recipient's standpoint \cite{CJEU_EDPS_SRB2025, Jawed2026_ipag011, Mannekens2026_gplr2026004}. Because Deloitte acted as an external consultant/processor rather than an unrelated third party, legal scholars note an unresolved operational tension between recipient-relative non-personal status and mandatory processor contracts under Article 28 GDPR (Article 29 Regulation 2018/1725), requiring explicit contractual re-identification prohibitions alongside key isolation \cite{Jawed2026_ipag011, Mannekens2026_gplr2026004}.
+
+\section{Technical Methods and Privacy Guarantees}
+\subsection{Threat Model Formalization}
+Evaluating de-identification mechanisms necessitates a grounded specification of adversarial capability. Throughout Sections~IV--VIII, an adversary is characterized by the tuple $\mathcal{A} = (\mathcal{O}, \mathcal{K}_{\text{aux}}, \mathcal{C})$, spanning three operational dimensions:
+
+\textit{1) Observation Channel $(\mathcal{O})$:} Governs adversarial access to the processing pipeline. Under \textit{black-box} access ($\mathcal{O}_{\text{bb}}$), the adversary queries external API endpoints or inspects released scores/losses (as in our Section~VIII.A empirical audits). Under \textit{white-box} access ($\mathcal{O}_{\text{wb}}$), the adversary inspects trained model weights $\theta$, optimizer states, and gradient updates (motivating DP-SGD).
+
+\textit{2) Auxiliary Knowledge $(\mathcal{K}_{\text{aux}})$:} Models external side-information available from commercial aggregators, public registries, or breached tables. In recipient-relative transfers (Section~VIII), the external recipient's concrete background knowledge is modeled as a subset $\mathcal{K}_{\text{rec}} \subseteq \mathcal{K}_{\text{aux}}$.
+
+\textit{3) Behavioral Mode $(\mathcal{C})$:} Distinguishes between \textit{honest-but-curious} actors ($\mathcal{C}_{\text{hbc}}$), who observe authorized outputs to run linkage or membership inference without altering execution, and \textit{active adversaries} ($\mathcal{C}_{\text{act}}$), who perturb queries or inject poisoned training records.
+
+\subsection{Syntactic Anonymization and Dimensional Collapse}
+Early de-identification literature relied on syntactic grouping models over relational tables. Formally, let a dataset $D$ contain quasi-identifiers $Q = \{q_1, \dots, q_m\}$. A dataset satisfies $k$-anonymity if each equivalence class $[t]_Q$ sharing identical quasi-identifier values satisfies $|[t]_Q| \ge k$ \cite{Sweeney2002_kanon}. Under $l$-diversity, each equivalence class must contain at least $l$ distinct sensitive attribute values to prevent homogeneity attacks \cite{Machanavajjhala2006_ldiv}. Under $t$-closeness, the distribution of sensitive attributes within any class $[t]_Q$ must maintain an earth mover's distance $\le t$ from the global population distribution \cite{Li2007_tclose}.
+
+While syntactic models offer intuitive grouping for low-dimensional tabular records, comparative empirical studies prove that they suffer severe dimensional collapse in high-dimensional clinical or unstructured corpora \cite{Weitzenboeck2022_ipac008, Li2026_inf_v50i8_12, Johann2025_ehjdh}. In cardiology analytics, Johann et al. \cite{Johann2025_ehjdh} contrast syntactic $k$-anonymization against synthetic generation for heart-failure risk scores, showing that strict syntactic generalization degrades diagnostic utility sharply as comorbidity dimensionality grows. In legal and clinical free text, M{\'i}rovsk{\'y} et al. \cite{Mrovsk2025_jazcas_2025_} demonstrate via the MasKIT NER system that even high-recall entity masking leaves residual contextual idioms and dates acting as unintentional quasi-identifiers \cite{Weitzenboeck2022_ipac008}. Beyond dimensionality limits, syntactic methods fail against composition attacks under $\mathcal{K}_{\text{aux}}$, where combining independently sanitized releases with external registries isolates individuals \cite{Peng2026_ipag002}.
+
+\subsection{Differential Privacy: Centralized, Local, and Federated Settings}
+Differential Privacy (DP) provides provable output protection against arbitrary auxiliary knowledge $\mathcal{K}_{\text{aux}}$. A randomized algorithm $\mathcal{M}$ provides $(\epsilon, \delta)$-differential privacy if, for any two neighboring datasets $D$ and $D'$ differing on at most one individual, and for all query outputs $\mathcal{S}$:
+\begin{equation}
+\Pr[\mathcal{M}(D) \in \mathcal{S}] \le e^\epsilon \cdot \Pr[\mathcal{M}(D') \in \mathcal{S}] + \delta
+\label{eq:dp}
+\end{equation}
+The privacy budget $\epsilon$ quantifies the worst-case relative divergence between query distributions, ensuring that an adversary observing outputs $\mathcal{S}$ cannot deduce whether any specific individual contributed to dataset $D$ \cite{Dwork2006_dp}. The relaxation parameter $\delta$ captures a cryptographically negligible probability of bound failure, conventionally parameterized such that $\delta \ll 1/|D|$.
+
+Noise injection in Centralized Differential Privacy (CDP) assumes a trusted data curator who collects raw records and perturbs aggregate outputs. The Laplace mechanism operates on numerical queries using $\ell_1$-sensitivity $\Delta f$, injecting noise as $\mathcal{M}_{\text{Lap}}(D) = f(D) + \text{Lap}(0, \Delta f / \epsilon)$ \cite{Dwork2006_dp}. For high-dimensional vectors and deep learning gradients, the classical Gaussian mechanism injects noise drawn from $\mathcal{N}(0, \sigma^2 \mathbf{I})$ calibrated to $\ell_2$-sensitivity $\Delta_2 f$, requiring $\sigma \ge \Delta_2 f \sqrt{2 \ln(1.25/\delta)} / \epsilon$ strictly for $\epsilon \in (0, 1)$ \cite{Dwork2014_foundations}; larger privacy budgets ($\epsilon \ge 1$, typical in deep learning) require exact analytic Gaussian calibration \cite{Balle2018_analytic}.
+
+In contrast to CDP, Local Differential Privacy (LDP) eliminates the assumption of a trusted central curator \cite{Li2026_inf_v50i8_12}. In LDP, each data subject locally perturbs their private input $v \in \mathcal{V}$ before transmission, requiring $\Pr[\mathcal{M}_{\text{local}}(v) \in \mathcal{S}] \le e^\epsilon \cdot \Pr[\mathcal{M}_{\text{local}}(v') \in \mathcal{S}]$ for all $v, v' \in \mathcal{V}$. In their multi-dimensional empirical comparison of $k$-anonymity, CDP, LDP, and Federated Learning (FL), Li \& Yuan \cite{Li2026_inf_v50i8_12} demonstrate a sharp utility crossover: while LDP protects even against a compromised aggregator, its per-record perturbation variance scales poorly, requiring cohorts of $N \gg 10^5$ to rival CDP accuracy. In FL, local client updates are perturbed using LDP or secure aggregation before global merging to limit raw data transfer and gradient reconstruction under white-box or honest-but-curious aggregators ($\mathcal{O}_{\text{wb}}, \mathcal{C}_{\text{hbc}}$) \cite{Li2026_inf_v50i8_12}.
+
+\subsection{Generative Models, Synthetic Data, and RDP Accounting}
+Instead of sharing masked real records, organizations increasingly train Generative Adversarial Networks (GANs) and diffusion models to produce synthetic records reflecting real statistical distributions \cite{Peng2026_ipag002, Ekramifard2026_s10207_026_0}.
+
+However, deep neural networks routinely memorize individual training points, exposing released models and synthetic datasets to three documented empirical threats. First, in a \textit{Membership Inference Attack (MIA)}, a black-box honest-but-curious adversary $\mathcal{A}_{\text{bb}} = (\mathcal{O}_{\text{bb}}, \mathcal{K}_{\text{aux}}, \mathcal{C}_{\text{hbc}})$ determines whether a target record $x$ participated in training via shadow-model classifiers \cite{Shokri2017_mia}, per-example loss thresholding \cite{Yeom2018_overfitting}, or per-example Likelihood Ratio Attacks (LiRA) audited at low false-positive rates (TPR@1\%FPR) \cite{Carlini2022_LiRA}. Second, in an \textit{Attribute Inference Attack (AIA)}, an attacker possessing partial quasi-identifiers leverages model outputs to reconstruct undisclosed sensitive variables. Third, in a \textit{Model Inversion Attack}, white-box ($\mathcal{O}_{\text{wb}}$) or query-based optimization iteratively reconstructs recognizable training exemplars. Reflecting these vulnerabilities, EDPB Opinion 28/2024 \cite{EDPB2024_Op28} established that AI models trained on personal data are not presumed anonymous; claiming anonymity requires verifiable case-by-case proof under Article 5(2) GDPR that both direct extraction risk and query-based reconstruction risk are insignificant.
+
+Empirical corpus studies confirm that both discriminative classifiers \cite{BenHamida2023_s11042_023_1} and generative architectures such as Conditional GANs \cite{Ekramifard2026_s10207_026_0} leak training-set membership: Ben Hamida et al. \cite{BenHamida2023_s11042_023_1} show that L2 regularization, dropout, and augmentation reduce overfitting-driven MIA only partially without formal DP bounds, whereas Ekramifard et al. \cite{Ekramifard2026_s10207_026_0} demonstrate that Differentially Private Stochastic Gradient Descent (DP-SGD) \cite{Abadi2016_dpsgd} is required to bound CGAN membership leakage. Under exact Poisson-subsampled DP-SGD with data-independent $\ell_2$ regularization $\lambda$, at each iteration $t$ a random lot $\mathcal{B}_t \subseteq D$ is formed by including each record independently with probability $q = L/|D|$ (fixed expected lot size $L$), per-sample gradients are clipped to Euclidean norm $C$, isotropic Gaussian noise scaled to the \textit{expected} lot size $L$ is injected (including on empty lots $\mathcal{B}_t = \emptyset$ to preserve exact Poisson DP), and data-independent weight decay $\lambda \theta_t$ is added outside clipping:
+\begin{equation}
+\mathbf{g}_t = \frac{1}{L} \left( \sum_{i \in \mathcal{B}_t} \frac{\nabla_\theta \mathcal{L}(x_i)}{\max\left(1, \frac{\|\nabla_\theta \mathcal{L}(x_i)\|_2}{C}\right)} \right) + \mathcal{N}\left(0, \frac{\sigma^2 C^2}{L^2} \mathbf{I}\right) + \lambda \theta_t
+\label{eq:dpsgd}
+\end{equation}
+Normalizing by the fixed expected lot size $L$ rather than the realized cardinality $|\mathcal{B}_t|$ avoids data-dependent batch-size leakage and preserves bounded $\ell_2$-sensitivity $C/L$ required for tight R{\'e}nyi Differential Privacy (RDP) \cite{Mironov2017_rdp} and Moments Accountant \cite{Abadi2016_dpsgd} composition across $T$ steps against even white-box adversaries ($\mathcal{O}_{\text{wb}}$) \cite{Ekramifard2026_s10207_026_0}. Crucially, end-to-end DP guarantees require that feature scaling, vocabulary selection, and hyperparameter tuning either rely on public data-independent bounds or consume explicit privacy budget \cite{Ponomareva2023_dpml}. Table~\ref{tab:c2_synthesis} synthesizes the extracted technical mechanisms, privacy bounds, threat models, and empirical findings across all six Cluster~C2 corpus studies.
+
+\begin{table}[htbp]
+\caption{Quantitative and Methodological Synthesis of Cluster~C2 Technical PET Studies ($n=6$)}
+\label{tab:c2_synthesis}
+\centering
+\fontsize{6.2pt}{7.2pt}\selectfont
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\columnwidth}{@{}p{1.45cm}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Study} & \textbf{Mechanism} & \textbf{Bound / Metric} & \textbf{Threat Model \& Key Finding} \\
+\midrule
+Peng \& Chen \cite{Peng2026_ipag002} & Formal $(\epsilon,\delta)$-DP, SPE & $\epsilon$ calibration vs.\ Recital~26 & Composition/linkage ($\mathcal{K}_{\text{aux}}$); DP inside SPEs bridges GDPR healthcare AI \\
+Li \& Yuan \cite{Li2026_inf_v50i8_12} & $k$-anon., CDP, LDP, FL & $k$, $\epsilon$, utility crossover & Aggregator/linkage ($\mathcal{O}_{\text{wb}},\mathcal{C}_{\text{hbc}}$); LDP requires $N \gg 10^5$ vs.\ CDP \\
+Ekramifard et al. \cite{Ekramifard2026_s10207_026_0} & DP-SGD on CGAN & RDP $(\epsilon,\delta)$, MIA accuracy & Black-box MIA ($\mathcal{O}_{\text{bb}}$); raw CGANs leak membership without DP-SGD \\
+Ben Hamida et al. \cite{BenHamida2023_s11042_023_1} & L2, dropout, aug., DP & MIA precision/recall vs.\ $\epsilon$ & Shadow-model MIA ($\mathcal{O}_{\text{bb}}$); regularization alone leaves residual leakage \\
+Johann et al. \cite{Johann2025_ehjdh} & $k$-anon.\ vs.\ synthesis & Clinical score fidelity vs.\ $k$ & Re-identification on heart-failure EHRs; $k$-anon.\ degrades score utility \\
+M{\'i}rovsk{\'y} et al. \cite{Mrovsk2025_jazcas_2025_} & MasKIT NER masking & NER precision / recall & Unstructured legal text; idioms/dates persist as indirect QIs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In lifecycle governance, Pavliv \cite{Pavliv2024_csn2024_02_1} examines Article 17 GDPR erasure via smart-contract key expiration on distributed ledgers. From a regulatory standpoint, however, crypto-shredding on immutable ledgers remains sharply constrained: EDPB Guidelines 02/2025 on blockchain processing (final Version 2.0, adopted 7 July 2026) \cite{EDPB2025_G02} explicitly caution against writing encrypted or hashed personal data on-chain, mandating off-chain storage by design because key destruction alone does not always satisfy irreversible Article 17 erasure and remains vulnerable to long-term cryptographic obsolescence (``harvest now, decrypt later'' post-quantum threats).
+
+\subsection{Cryptographic Computation: Homomorphic Encryption and SMPC}
+While Differential Privacy governs \textit{output privacy} (preventing re-identification from query results), cryptographic PETs govern \textit{input and computation privacy} (preventing raw data exposure during algorithmic execution).
+
+Under Fully Homomorphic Encryption (FHE), algebraic transformations execute directly over ciphertexts without intermediary decryption: exact integer/Boolean schemes (BGV, BFV, TFHE) guarantee $\text{Dec}_{sk}(\text{Eval}(c_1, \dots, c_n; f)) = f(m_1, \dots, m_n)$, whereas approximate fixed-point schemes widely used for ML inference (CKKS) yield $\text{Dec}_{sk}(\text{Eval}(c_1, \dots, c_n; f)) \approx f(m_1, \dots, m_n)$ up to bounded rescaling error. In Secure Multi-Party Computation (SMPC), secret-shared partitions of private records are distributed across non-colluding computing nodes such that no individual party can reconstruct cleartext values. Under GDPR Article 32 and EU AI Act Article 4a (formerly Article 10(5)), FHE and SMPC provide state-of-the-art safeguards for isolated testing environments: external cloud compute processors never access unencrypted medical or demographic records. However, as empirical legal-technical evaluations show \cite{Marjanov2023_popets_2023_, Peng2026_ipag002}---with Marjanov et al. \cite{Marjanov2023_popets_2023_} documenting persistent gaps between statutory GDPR Article 32 security expectations and deployed engineering practice---cryptographic PETs alone do not bound re-identification risk once final query results are decrypted. End-to-end privacy engineering pairs SMPC or FHE for computation privacy with calibrated Differential Privacy on final query releases to prevent reconstruction attacks.
+
+\section{Regulatory Convergence: EU AI Act and NIS2 Directive}
+\subsection{The EU AI Act (Regulation 2024/1689), the Digital Omnibus on AI (2026/1744), and Transitional Phases}
+The EU AI Act (Regulation (EU) 2024/1689) \cite{EUAIAct2024} establishes comprehensive risk-based rules for artificial intelligence systems, subsequently amended prior to our census cut-off by the Digital Omnibus on AI (Regulation (EU) 2026/1744, signed 8 July 2026, published 24 July 2026, and in force since \textbf{27 July 2026}) \cite{DigitalOmnibusAI2026}. Following entry into force in August 2024, prohibited AI practices took effect in February 2025; originally scheduled to apply in August 2026 (Annex III) and August 2027 (Annex I), high-risk governance deadlines were formally postponed by Regulation (EU) 2026/1744 to \textbf{2 December 2027} for standalone Annex III high-risk AI systems and \textbf{2 August 2028} for Annex I embedded high-risk products, while Article 4a entered into force immediately upon Omnibus commencement \cite{DigitalOmnibusAI2026}.
+
+A well-known challenge in AI ethics is that verifying whether a model discriminates against a protected group requires access to those exact protected attributes \cite{Holtz2026_17579961_202, vanBekkum2025_clsr, Falelakis2026_info17040326}. Originally enacted as Article 10(5) strictly for providers of high-risk AI systems during training, Regulation (EU) 2026/1744 repealed Article 10(5) and relocated and broadened this legal basis into a standalone \textbf{Article 4a} (\textit{Processing of special categories of personal data for bias detection and correction}) \cite{DigitalOmnibusAI2026}. Under Article 4a(2), eligibility extends beyond high-risk providers to \textit{deployers} of high-risk AI systems as well as providers and deployers of other AI systems and general-purpose AI (GPAI) models, subject to the same six cumulative safeguards in Article 4a(1)(a)--(f) inherited from former Article 10(5): (a) bias detection and correction cannot be effectively fulfilled with other data, including synthetic or anonymized data; (b) sensitive attributes are subject to technical limitations on re-use and state-of-the-art security and privacy-preserving measures, including pseudonymization; (c) processing is subject to strict documented access controls limited to authorized personnel bound by confidentiality; (d) data is not transmitted, transferred, or otherwise accessed by other parties; (e) sensitive records are permanently deleted once bias correction is completed or at retention expiry, whichever comes first; and (f) records of processing activities under Article 30 GDPR justify why processing special categories was strictly necessary and why other data formats were insufficient.
+
+Crucially, as pre-Omnibus legal scholarship on former Article 10(5) demonstrates \cite{Holtz2026_17579961_202, vanBekkum2025_clsr}, Article 4a lifts the Article 9(1) GDPR special-category prohibition (operating as a Union-law public-interest derogation parallel to Article 9(2)(g) GDPR), yet does not automatically displace the separate requirement for an \textbf{Article 6(1) GDPR} lawful basis---typically Article 6(1)(c) (legal obligation) for mandatory high-risk providers, versus Article 6(1)(f) (legitimate interest balancing) for voluntary deployers and general/GPAI actors newly brought within Article 4a(2) \cite{DigitalOmnibusAI2026, vanBekkum2025_clsr}. Across the reviewed literature, doctrinal analyses diverge on practical enforceability: van Bekkum \cite{vanBekkum2025_clsr} and Niemiec et al. \cite{Niemiec2026_jlb} highlight severe friction in proving strict necessity under condition (a) for medical datasets (empirically quantified in Section~VIII.A.3), whereas Holtz \& Ledendal \cite{Holtz2026_17579961_202} and Grucha{\l}a et al. \cite{Gruchaa2025_ulbo5448} focus on harmonizing GDPR DPIAs with AI Act risk management. Complementing dataset-level de-identification, Bontridder \cite{Bontridder2026_5} and Laux \& Ruschemeier \cite{Laux2025_err_2025_100} examine the downstream human-oversight and automation-bias interface when clinicians review outputs of privacy-constrained medical AI systems. Articles 57 and 59 further extend pseudonymization, access logging, and segregated testing environments to AI regulatory sandboxes (mandated nationally by August 2027) \cite{Drouard2024_4}, complementing cross-sectoral EU data-sharing regimes---the Data Governance Act (Regulation (EU) 2022/868, establishing public-sector secure processing environments) \cite{DGA2022}, the Data Act (Regulation (EU) 2023/2854, governing IoT/cloud sharing) \cite{DataAct2023}, and the ePrivacy Directive (2002/58/EC, protecting communications metadata) \cite{ePrivacy2002}---all of which apply strictly without prejudice to GDPR identifiability thresholds.
+
+\subsection{The NIS2 Directive, CRA, and Transposition Realities}
+The NIS2 Directive (Directive 2022/2555) \cite{NIS2_2022} updates European cybersecurity law for essential and important entities across critical infrastructure sectors. Article 21 mandates that covered organizations implement technical, operational, and organizational measures to manage cybersecurity risks. Among these baseline requirements, Article 21(2)(h) explicitly requires policies and procedures regarding the use of cryptography and, where appropriate, encryption (complementing GDPR Article 32(1)(a) pseudonymization safeguards).
+
+Although the formal European transposition deadline expired on 17 October 2024, member states showed substantial legislative asymmetry when enacting national enforcement laws. As Teichmann \cite{Teichmann2025_s43439_025_0} observes, this uneven transposition tempo creates cross-border compliance friction, which turns international standards (ISO/IEC 27001 and 27701) into an essential harmonizing bridge. Beltr{\'a}n \cite{Beltrn2025_j_cose_2025_} examines the statutory confluence linking NIS2, the Cyber Resilience Act (CRA, Regulation (EU) 2024/2847) \cite{CRA2024}, and the Digital Operational Resilience Act (DORA, Regulation (EU) 2022/2554) \cite{DORA2022}. Under this integrated cybersecurity architecture, pseudonymization and hardware-anchored cryptographic tokens prevent data exfiltration from escalating into major breaches when firmware or supply-chain components are compromised \cite{Parlov2025_211823}. If an attacker breaches an operational subsystem, keeping customer or patient records pseudonymized with keys stored in an isolated Hardware Security Module (HSM) contains the incident impact and shields organizations from severe administrative penalties. In a related operational context, Kuty{\l}owski \& Wechta \cite{Kutyowski2025_tyaf028} examine how NIS2 incident channels intersect with the Whistleblower Directive (Directive (EU) 2019/1937) \cite{Whistleblower2019} and show that cryptographic pseudonymization is necessary to preserve reporter anonymity during forensic investigations without sacrificing evidentiary integrity. Boggini \cite{Boggini2024_clsr} further analyzes how NIS2, DORA, and Corporate Sustainability Reporting Directive (CSRD) disclosure mandates converge around verifiable cryptographic governance across European critical entities.
+
+\section{Standardization Frameworks (ISO/IEC)}
+European statutes set legal thresholds, but they rarely specify low-level engineering architectures. International ISO/IEC standards fill this gap by providing auditable evidence of proactive accountability under Article 24 GDPR \cite{ViguriCordero2021_idp_v0i33_37, Nwankwo2022_electronics}. From a strict legal standpoint, however, voluntary ISO/IEC management-system certification (including ISO/IEC 27701:2025) must not be conflated with formal GDPR \textbf{Article 42(5)} certification seals: ISO/IEC 27701 is not an EDPB-approved European Data Protection Seal (unlike \textit{Europrivacy}, formally approved under Article 42(5) in EDPB Opinion 28/2022 \cite{EDPB2022_Europrivacy}), serving instead as operational compliance documentation supporting Article 24 accountability and Article 32 security audits \cite{ViguriCordero2021_idp_v0i33_37, Kutyowski2025_tyaf028}.
+
+At the algorithmic layer, ISO/IEC 20889:2018 \cite{ISO20889_2018} defines a formal taxonomy of de-identification methods. It groups techniques into statistical tools (aggregation and micro-aggregation), cryptographic primitives (tokenization and salted HMAC), perturbation mechanisms (noise addition and differential privacy), suppression rules (masking and attribute removal), and pseudonymization schemes. ISO/IEC 27559:2022 \cite{ISO27559_2022} builds on this taxonomy with an operational risk framework to monitor re-identification exposure across the full data lifecycle.
+
+At the governance layer, ISO/IEC 27701 specifies requirements for a Privacy Information Management System (PIMS) \cite{ISO27701_2025, Fal2021_s10559_021_0, Nwankwo2022_electronics}. Originally published as ISO/IEC 27701:2019 to extend ISO/IEC 27001:2013, the standard was overhauled in ISO/IEC 27701:2025 (October 2025) as a standalone management system standard whose normative Annex A consolidates 78 controls across three role-specific tables: Table A.1 (31 controls for PII Controllers), Table A.2 (18 controls for PII Processors), and Table A.3 (29 Shared Information Security Controls aligned with ISO/IEC 27002:2022) rather than the legacy Clauses 6.1--6.15. For machine learning pipelines, ISO/IEC 42001:2023 \cite{ISO42001_2023} introduces an Artificial Intelligence Management System (AIMS) whose Annex B.7 controls govern training data provenance, synthetic validation, and bias auditing. Empirical evidence underscores the value of these standards: contrasting on-the-ground GDPR Article 32 security gaps observed by Marjanov et al. \cite{Marjanov2023_popets_2023_} with supervisory enforcement data, Suorsa \& Helo \cite{Suorsa2024_19393555_202} ranked European GDPR fines against ISO/IEC 27001:2013 Annex A and found that access control and cryptographic failures (domains A.9 and A.10 in 2013, now mapped to A.5.15 and A.8.24 in ISO/IEC 27001:2022 \cite{ISO27001_2022}) drove a major share of penalties. Table~\ref{tab:iso_mapping} maps exact ISO/IEC 27701:2025 Annex A control identifiers (with legacy 2019 transition bridges) and ISO/IEC 42001:2023 controls onto GDPR, amended AI Act, and NIS2 mandates.
+
+\begin{table*}[t]
+\caption{Operational Mapping: ISO/IEC 27701:2025 Annex A Controls (with 2019 Transition Bridge) and ISO/IEC 42001:2023 vs. European Statutory Mandates}
+\label{tab:iso_mapping}
+\centering
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Standard \& Control ID} & \textbf{Engineering Specification} & \textbf{GDPR Mandate} & \textbf{EU AI Act Mandate} & \textbf{NIS2 Directive Mandate} \\
+\midrule
+\textbf{ISO 27701:2025 A.3.26 (Table A.3 -- Use of Cryptography; 2019 Cl. 6.7.1)} & Cryptographic policy, Hardware Security Module (HSM) key isolation & Art. 32(1)(a) (Security of processing) & Art. 4a (ex Art. 10(5)) (Secured testing environment) & Art. 21(2)(h) (Policies on cryptography \& encryption) \\
+\textbf{ISO 27701:2025 A.1.4.5 (Table A.1 -- PII Minimization; 2019 Cl. 7.4.4)} & Automated column suppression, dynamic data masking & Art. 5(1)(c) (Data minimization) & Art. 10(2) (Appropriate statistical properties) & Art. 21(2)(a) \& (i) (Risk analysis \& asset management) \\
+\textbf{ISO 27701:2025 A.1.4.6 (Table A.1 -- De-identification \& Deletion; 2019 Cl. 7.4.5)} & Logical and physical segregation of additional identification files; deletion & Art. 4(5) (Separation of additional info) & Art. 4a(1)(b)--(e) (Segregated bias test repositories \& deletion) & Art. 21(2)(i) (Access control policies \& asset management) \\
+\textbf{ISO 42001:2023 Annex B.7 (Data for AI)} & De-identification of training sets, bias metrics, synthetic verification & Art. 5(1)(d) (Data accuracy) \& Art. 25 & Art. 4a \& Art. 10(2)--(4) (Data quality \& bias correction) & Art. 21(2)(d) (Supply chain security) \\
+\textbf{ISO 27701:2025 A.1.2.6 \& A.1.4/A.2.4 (PIA \& PbD; 2019 Cl. 7.2.5, 7.4/8.4)} & Formal privacy impact assessment and automated DP pipelines & Art. 25 \& 35 (PbD and DPIA) & Art. 9 \& 14 (Risk management system) & Art. 21(1) (Proportionate risk management) \\
+\textbf{ISO 27701:2025 A.1.2.9 \& A.3.25 (Records \& Logging; 2019 Cl. 7.2.8, 6.9.4)} & Tamper-proof event logs and processing records of de-identification & Art. 5(2) \& 30 (Accountability \& records) & Art. 4a(1)(f) \& Art. 12 (Record-keeping capabilities) & Art. 21(2)(b) (Incident handling \& logging) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Synthesis and Critical Analysis}
+Table~\ref{tab:comparison_expanded} presents a cross-framework comparison of primary de-identification techniques, their mathematical guarantees, and their status under EU law.
+
+\begin{table*}[t]
+\caption{Cross-Framework Synthesis: Technical Guarantees, Attack Resistance, Regulatory Status, and Standards}
+\label{tab:comparison_expanded}
+\centering
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Technique} & \textbf{Mathematical Privacy Guarantee} & \textbf{Singling Out / Linkage Risk} & \textbf{GDPR Classification} & \textbf{EU AI Act (Art. 4a / 10)} & \textbf{NIS2 (Art. 21)} & \textbf{ISO/IEC Standard} \\
+\midrule
+\textbf{Deterministic Tokenization} & Pseudo-random substitution; no information-theoretic bound & High (vulnerable to frequency analysis and dictionary attacks) & Pseudonymized data (Art. 4(5)) & Insufficient for raw bias auditing without secondary controls & Baseline control for stored secrets and tokens & ISO/IEC 20889 Cl. 9 \\
+\textbf{Salted HMAC / Cryptographic Hash} & SHA-256: $2^{128}$ collision \& $2^{256}$ preimage resistance; keyed PRF secrecy (HMAC) & Moderate (vulnerable to brute-force/dictionary attacks on low-entropy inputs if salt/key leaked) & Pseudonymized data (Art. 4(5)); recipient-relative anonymous only if QIs also mitigated & Permitted with strict HSM key segregation & Baseline cryptographic control for data integrity and pseudonymization & ISO/IEC 27001:2022 A.8.24 / ISO 27701:2025 A.3.26 \\
+\textbf{Syntactic $k$-Anonymity / $t$-Closeness} & Equivalence class size $\ge k$; distribution distance $\le t$ & High in high dimensions (susceptible to auxiliary linkage and composition attacks) & Context-dependent relative anonymization or pseudonymization & Ineffective for unstructured training data & Permitted for low-sensitivity aggregated telemetry & ISO/IEC 20889 Cl. 10.2 \\
+\textbf{Cryptographic PETs (PHE/FHE / SMPC)} & Semantic security ($2^{128}$); information-theoretic secrecy over shares & Zero algorithmic leakage during computation (modulo side channels); post-decryption risk unbounded unless paired with output DP & Advanced pseudonymization / encryption (Art. 32) & Ideal mechanism for multi-party bias testing sandboxes & Risk-proportionate option for high-assurance cross-border exchanges & ISO/IEC 18033-6 (PHE) \cite{ISO18033_6_2019} / ISO/IEC 4922 (SMPC) \cite{ISO4922_2023}; FHE ongoing \\
+\textbf{Differential Privacy ($\epsilon, \delta$-DP)} & Worst-case bound $e^\epsilon$ on output distribution divergence against arbitrary $\mathcal{K}_{\text{aux}}$ & Probabilistically bounded; resists independent auxiliary linkage at small $\epsilon$, degrades under correlated records or high $\epsilon$ & Risk-based statistical anonymization only at rigorously small $\epsilon$ (context-dependent); otherwise pseudonymized & Recommended for query endpoints and model parameters & High-assurance analytics safeguard & ISO/IEC 20889 Cl. 10.3 \\
+\textbf{Synthetic Data (GAN / Diffusion)} & None without DP (distributional approximation only); $(\epsilon,\delta)$-DP if trained via DP-SGD/DP-GAN & Moderate to high without DP (vulnerable to MIA/LiRA); low with calibrated DP-SGD & Contextual anonymization only with DP + empirical MIA/LiRA verification (EDPB Op. 28/2024) & Preferred where effective; Art. 4a(1)(a) allows real data if synthetic fails on minority bias & Privacy-preserving data exchange across partners & ISO/IEC 42001 / ISO/IEC 27559 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Structured Answers to Research Questions (RQ1--RQ4)}
+Synthesizing the 29 EU-aligned corpus studies alongside primary EU statutory, judicial, and supervisory authorities directly addresses RQ1--RQ4:
+\begin{itemize}
+    \item \textbf{RQ1 (Jurisprudential Boundaries):} \textit{Breyer} \cite{CJEU_Breyer2016} and the CJEU First Chamber ruling in \textit{EDPS v. SRB} (Case C-413/23 P, under Reg. 2018/1725 \cite{Reg2018_1725} with parallel GDPR scope) \cite{CJEU_EDPS_SRB2025} establish a dual-perspective standard: pseudonymized data remains personal data for the transmitting controller holding the additional re-identification information (preserving transparency duties at collection), yet may qualify as non-personal data for a third-party recipient lacking keys and reasonable lawful or practical linkage channels \cite{Jawed2026_ipag011, Mannekens2026_gplr2026004, StallaBourdillon2025_err}. This contrasts with the stricter supervisory posture of WP216 \cite{WP29_2014_WP216} and the EDPB Guidelines 01/2025 consultation draft \cite{EDPB2025_G01}.
+    \item \textbf{RQ2 (Technical Guarantees):} Syntactic grouping ($k$-anonymity, $l$-diversity, $t$-closeness) and text NER masking collapse under high-dimensional, clinical, and unstructured data \cite{Weitzenboeck2022_ipac008, Li2026_inf_v50i8_12, Johann2025_ehjdh, Mrovsk2025_jazcas_2025_}. Generative synthetic data lacks formal guarantees and remains susceptible to MIA/LiRA unless trained with calibrated DP-SGD and RDP accounting \cite{Ekramifard2026_s10207_026_0, BenHamida2023_s11042_023_1, Carlini2022_LiRA}. Only rigorously small $(\epsilon, \delta)$-DP---paired with empirical extraction/query auditing under EDPB Opinion 28/2024 \cite{EDPB2024_Op28} and input-privacy PETs (SMPC/homomorphic encryption)---provides verifiable statistical bounds aligned with Recital 26 \cite{Peng2026_ipag002}.
+    \item \textbf{RQ3 (Regulatory Convergence):} EU AI Act Art. 4a (expanded from former Art. 10(5) by Reg. (EU) 2026/1744 \cite{DigitalOmnibusAI2026}) and Art. 59 elevate pseudonymization, synthetic modeling, strict access controls, and segregated environments into mandatory preconditions for bias auditing and regulatory sandboxes across high-risk, general, and GPAI systems \cite{EUAIAct2024, Holtz2026_17579961_202, vanBekkum2025_clsr, Niemiec2026_jlb, Gruchaa2025_ulbo5448}, while NIS2 Art. 21(2)(h)--(i) mandates formal cryptographic, encryption, and access-control policies across critical infrastructure entities \cite{NIS2_2022, Teichmann2025_s43439_025_0, Beltrn2025_j_cose_2025_, Boggini2024_clsr}.
+    \item \textbf{RQ4 (Standardization Alignment):} ISO/IEC 20889:2018 \cite{ISO20889_2018} and 27559:2022 \cite{ISO27559_2022} operationalize algorithmic de-identification and lifecycle re-identification monitoring, while ISO/IEC 27001:2022 \cite{ISO27001_2022}, standalone ISO/IEC 27701:2025 \cite{ISO27701_2025}, and ISO/IEC 42001:2023 \cite{ISO42001_2023} translate GDPR, AI Act, and NIS2 mandates into auditable management-system controls (Table~\ref{tab:iso_mapping}) \cite{Suorsa2024_19393555_202, Nwankwo2022_electronics}.
+\end{itemize}
+
+\subsection{Four Key Tensions in Practice}
+Our synthesis identifies four fundamental structural tensions across the reviewed literature:
+
+\textit{1) Regulatory Authorities vs. European Jurisprudence:} While European supervisory authorities maintain stringent thresholds rooted in WP216 \cite{WP29_2014_WP216}, EDPB Opinion 28/2024 \cite{EDPB2024_Op28}, and the EDPB Guidelines 01/2025 consultation draft \cite{EDPB2025_G01}, CJEU rulings in \textit{Breyer} \cite{CJEU_Breyer2016} and \textit{EDPS v. SRB} \cite{CJEU_EDPS_SRB2025} affirm that identifiability for a third-party recipient depends on that recipient's practical means and lawful access channels. This divergence generates substantial legal uncertainty for organizations exchanging research and telemetry data \cite{Jawed2026_ipag011, Mannekens2026_gplr2026004, StallaBourdillon2025_err}.
+
+\textit{2) Privacy Budgets vs. Model Fairness (Disparate Impact) and Engineering Mitigations:} High-risk AI architectures require diverse datasets to mitigate bias. However, as established in foundational ML privacy theory by Bagdasaryan et al. \cite{Bagdasaryan2019_disparate}, DP-SGD induces disparate accuracy impact through two interacting mechanisms: per-sample Euclidean gradient clipping ($C$) disproportionately truncates larger-norm gradients originating from rare or underrepresented minority cohorts even before noise is added, and enforcing stringent privacy budgets ($\epsilon \le 1.0$) requires high Gaussian noise multipliers ($\sigma$) that overwhelm sparse minority feature updates. This creates a direct tension between GDPR data minimization and EU AI Act Art. 4a / Art. 10(2) non-discrimination mandates \cite{Falelakis2026_info17040326, Laux2025_err_2025_100, Niemiec2026_jlb}. Recent privacy engineering scholarship highlights three practical mitigations: (i) adaptive or per-group gradient clipping (DP-SGD-F) that equalizes clipping bias across subgroups \cite{Xu2021_dpsgd_fairness}; (ii) public or non-sensitive pre-training followed by low-dimensional private fine-tuning, reducing gradient dimensionality and required noise \cite{Ponomareva2023_dpml}; and (iii) end-to-end DP accounting paired with mandatory Article 4a subgroup auditing inside secure enclaves.
+
+\textit{3) Temporal Degradation of Anonymity:} De-identification is frequently operationalized as a static, one-time pipeline. In practice, as external auxiliary databases expand and correlation algorithms mature, data deemed non-identifiable at publication can become re-identifiable over time, necessitating continuous lifecycle monitoring under ISO/IEC 27559 \cite{Weitzenboeck2022_ipac008, Peng2026_ipag002}.
+
+\textit{4) Cloud Jurisdictions and Cryptographic Key Sovereignty:} Pseudonymization pipelines deployed for NIS2 and GDPR compliance frequently rely on commercial hyperscaler key management systems. Following \textit{Schrems II} (Case C-311/18) \cite{CJEU_SchremsII_2020} and EDPB Recommendations 01/2020 on supplementary transfer measures (Use Case 2: pseudonymisation) \cite{EDPB2020_Rec01}, parent cloud providers subject to extraterritorial disclosure orders (such as the US CLOUD Act) risk compromising key custody, thereby breaching both international transfer safeguards and the functional separation mandated under \textit{EDPS v. SRB} \cite{Teichmann2025_s43439_025_0, Parlov2025_211823, Boggini2024_clsr}. Maintaining compliance requires sovereign European Hardware Security Modules or Hold-Your-Own-Key (HYOK) architectures where additional attribution information never leaves EEA legal control.
+
+\section{Sectoral Case Study and Empirical Privacy Benchmark: Healthcare, Clinical AI, and the EHDS}
+To illustrate and empirically test how statutory, technical, and standardization layers interact in practice, this section pairs a legal-architectural analysis of European clinical AI governance with a reproducible quantitative privacy benchmark. Healthcare is the clearest domain where data protection, medical safety, and cybersecurity regulations intersect \cite{Peng2026_ipag002, Bontridder2026_5, Niemiec2026_jlb}. Because clinical electronic records encompass sensitive personal health attributes governed by Article 9(1) GDPR \cite{GDPR2016}, training machine learning systems on medical information involves the highest legal standards.
+
+Clinical projects must comply with four overlapping European frameworks: GDPR Articles 9(2)(j) and 89 permit health data processing for scientific research provided appropriate procedural safeguards are in place; the EU AI Act \cite{EUAIAct2024}, as amended by Regulation (EU) 2026/1744 \cite{DigitalOmnibusAI2026}, classifies clinical decision-support and diagnostic systems as high-risk AI while governing sensitive-data bias testing under expanded Article 4a (formerly Article 10(5)) \cite{vanBekkum2025_clsr, Niemiec2026_jlb}; the NIS2 Directive \cite{NIS2_2022} categorizes healthcare providers as essential entities, mandating policies on cryptography and encryption under Article 21(2)(h) (complementing GDPR Article 32 pseudonymization) to mitigate ransomware exfiltration risks; and the European Health Data Space (EHDS) \cite{EHDS2025} establishes a comprehensive governance structure for secondary health data access \cite{Bontridder2026_5, Peng2026_ipag002}.
+
+Under the EHDS framework (Regulation (EU) 2025/327) \cite{EHDS2025}, researchers do not receive raw medical databases. Instead, they must submit a formal data access application and obtain a data permit from a statutory Health Data Access Body (HDAB) under Articles 55--57 and 66--68 EHDS (Articles 36--46 in the 2022 proposal), subject to patients' statutory right to \textbf{opt out} of secondary health data processing under \textbf{Article 71 EHDS}. Mirroring the strict necessity hierarchy of EU AI Act Article 4a(1)(a), \textbf{Article 66 EHDS} enforces \textit{anonymization by default}: HDABs must provide anonymized datasets whenever the research objective can be met without personal identifiers, releasing pseudonymized data strictly where applicants justify that anonymized records are insufficient, while retaining re-identification keys exclusively within the HDAB. Once approved, data is delivered strictly within an accredited Secure Processing Environment (SPE, EHDS Article 73; Article 50 in the 2022 proposal). The SPE isolates re-identification keys, prohibits external downloading of personal records, and enforces statistical disclosure control so that only non-identifying aggregate outputs leave the enclave---a statutory safeguard that recent clinical AI scholarship recommends operationalizing with calibrated Differential Privacy thresholds \cite{Peng2026_ipag002}.
+
+Medical data also poses difficult technical hurdles. Free-text doctor notes contain clinical idioms, consult dates, and patient descriptions that standard masking filters often miss \cite{Weitzenboeck2022_ipac008, Mrovsk2025_jazcas_2025_}. High-dimensional volumetric MRI scans, cardiology cohorts, and genomic sequences resist $k$-anonymization without severe loss of diagnostic fidelity \cite{Peng2026_ipag002, Johann2025_ehjdh}. In generative modeling, neural networks can memorize outlier records and leak training-set membership; empirical evaluations of Conditional GANs confirm that without Differential Privacy safeguards, generative architectures remain vulnerable to membership inference attacks \cite{Ekramifard2026_s10207_026_0}, creating severe re-identification risks if unmitigated in clinical synthesis pipelines \cite{Peng2026_ipag002}.
+
+The CJEU ruling in \textit{EDPS v. SRB} \cite{CJEU_EDPS_SRB2025} clarifies the legal boundary for clinical collaborative research \cite{Jawed2026_ipag011, Mannekens2026_gplr2026004}, but also highlights a critical technical pitfall when applied to high-dimensional medical records. Let $X^* = \{x_1^*, \dots, x_N^*\}$ represent a pseudonymized patient cohort of cardinality $N$, where direct identifiers are replaced by keyed cryptographic tokens under secret key $K$, and let $\mathcal{K}_{\text{rec}} \subseteq \mathcal{K}_{\text{aux}}$ represent the auxiliary background knowledge accessible to an honest-but-curious external recipient $\mathcal{A}_{\text{bb}} = (\mathcal{O}_{\text{bb}}, \mathcal{K}_{\text{rec}}, \mathcal{C}_{\text{hbc}})$. As a conceptual risk-budget decomposition (noting that exact Bayesian inference composes independent evidence multiplicatively in log-odds space, whereas an additive budget bounded in $[0,1]$ cleanly separates the two operational leakage surfaces practitioners must drive toward zero), recipient-relative re-identification risk $R_{\text{post}} \in [0, 1]$ takes the form:
+\begin{equation}
+\begin{split}
+R_{\text{post}}(x^*, \mathcal{K}_{\text{rec}}) = \min\Big(1,\; &\pi_i + \xi_{\text{key}}(\mathcal{K}_{\text{rec}}, K) \\
+&+ \xi_{\text{QI}}(x^*, \mathcal{K}_{\text{rec}})\Big)
+\end{split}
+\label{eq:risk_decomp}
+\end{equation}
+where $\pi_i$ denotes the recipient's cohort prior (reducing to $1/N$ only absent selection bias), $\xi_{\text{key}}(\mathcal{K}_{\text{rec}}, K) \in [0, 1]$ represents incremental linkage advantage from key compromise or lawful key access, and $\xi_{\text{QI}}(x^*, \mathcal{K}_{\text{rec}}) \in [0, 1]$ captures residual quasi-identifier linkage intrinsic to the clinical payload $x^*$ (e.g., longitudinal timestamps, rare diagnoses, clinical text idioms, MRI geometry, or genomic variants). Consistent with \textit{EDPS v. SRB} (Case C-413/23 P), for the hospital or controller retaining the Master Patient Index (MPI) and HSM keys, $X^*$ remains personal data subject to full GDPR controller obligations. When computation occurs strictly inside an audited Secure Processing Environment (SPE) controlled by the hospital or HDAB (EHDS Article 73) without exporting individual records, there is no external transmission of pseudonymized records. Crucially, even when records are transferred to an external research consortium lacking MPI/HSM access and bound by contractual non-re-identification prohibitions, those organizational controls suppress $\xi_{\text{key}} \to 0$ but do \textit{not} eliminate $\xi_{\text{QI}}(x^*, \mathcal{K}_{\text{rec}})$ in high-dimensional medical data. Consequently, transmitted clinical datasets become non-personal \textit{for that external recipient} only when key separation and contractual barriers are paired with technical mitigation of $\xi_{\text{QI}}$ (such as SPE-confined queries, calibrated DP output perturbation, or verified DP-synthetic generation) so that both leakage terms become negligible \cite{CJEU_EDPS_SRB2025, Jawed2026_ipag011, Mannekens2026_gplr2026004, Peng2026_ipag002}.
+
+\subsection{Empirical Evaluation: Dual-Cohort Quasi-Identifier Collapse, Clipping Ablation, LiRA Auditing, and Art.~4a Synthetic Bias Audit}
+To empirically quantify the $\xi_{\text{QI}}$ channel in Eq.~(\ref{eq:risk_decomp}) and disentangle the fairness--privacy mechanisms in Tension~2, we implemented a deterministic, dependency-free Python benchmark (\texttt{clinical\_privacy\_benchmark.py}, publicly available at \url{https://tinyurl.com/269besda}) across \textbf{two complementary clinical cohorts} under an identical protocol:
+\begin{itemize}
+    \item \textbf{Cohort A (Controlled EHDS-Style Synthetic EHR):} $N = 4{,}000$ patients, exact $12.0\%$ underrepresented minority with distinct biomarker signals, $6$ clinical quasi-identifiers (age, sex, 25 NUTS-3 catchments, 24-month admission window, 18 ICD-10 chapters, 12 comorbidity codes), and $d=243$ features ($12$ shared $+$ $12$ minority-enriched biomarkers $+$ age/sex $+$ $160$ auxiliary covariates $+$ $57$ quadratic interactions).
+    \item \textbf{Cohort B (Real Multi-Hospital EHR):} the public \textit{Diabetes 130-US Hospitals (1999--2008)} dataset \cite{Strack2014_diabetes130} (UCI ID~296 / OpenML ID~4541), deduplicated to the first encounter per unique patient ($N=69{,}569$ for quasi-identifier auditing) with a deterministic slice of $N=6{,}000$ for DP-SGD ($N_{\text{train}}=3{,}000$, $L=96$ so that $q=0.032$ as in Cohort~A). Features ($d=124$) use \emph{only public, data-independent encodings} (fixed clinical bounds, the nine public ICD-9 chapters, CMS admission/discharge codes), so no vocabulary selection or scaling consumes unaccounted privacy budget. Majority: Caucasian ($76.7\%$ of the slice); minorities: Non-Caucasian ($23.3\%$) and Hispanic/Asian/Other ($4.6\%$, $n_{\text{test}}\approx 138$ per split).
+\end{itemize}
+
+\textit{1) Static Redaction and Syntactic Collapse ($\xi_{\text{key}} = 0$):} On Cohort~A, even with HSM-isolated tokens ($\xi_{\text{key}}=0$), singling-out uniqueness escalates with quasi-identifier dimensionality: $0.00\%$ at $d=2$, $25.70\%$ at $d=3$, $93.85\%$ at $d=4$, $99.50\%$ at $d=5$, and $100.00\%$ at $d=6$ (mean prosecutor risk $0.036 \to 1.000$); coarse generalization at $d=6$ still suppresses $74.28\%$, $98.10\%$, and $100.00\%$ of patients for $k=3,5,10$. \textbf{Cohort~B confirms the collapse on real hospital records}: with age already in 10-year brackets, uniqueness over all $N=69{,}569$ patients is $0.00\%$ at $d=3$ (age, gender, race), $0.08\%$ at $d=4$ ($+$admission type), $13.11\%$ at $d=5$ ($+$primary ICD-9; $29.82\%$ $k{=}5$ suppression), $56.78\%$ at $d=6$ ($79.55\%$ suppression), and $86.30\%$ at $d=7$ ($+$tertiary ICD-9; mean risk $0.913$; $96.74\%$ suppression). On the $N=6{,}000$ slice, uniqueness reaches $40.88\%$ ($d=5$), $85.63\%$ ($d=6$), and $97.85\%$ ($d=7$; $100.00\%$ $k{=}5$ suppression), showing that key separation alone leaves $\xi_{\text{QI}}$ close to unity in operational clinical data---especially in smaller, single-site releases.
+
+\textit{2) Uniform-Schedule DP-SGD, Clip-Only Ablation, and LiRA Audit:} All seven regimes per cohort train the same $\ell_2$-regularized logistic classifier ($\lambda=10^{-4}$, $T=300$, expected Poisson lot size $L$, $q=0.032$, $\delta=10^{-4}\ll 1/N_{\text{train}}$; $\text{lr}=0.45$ on Cohort~A, $0.35$ on Cohort~B) under (i) \textbf{Non-DP} SGD, (ii) a \textbf{Clip-Only ablation} ($C=1.0,\sigma=0$), and (iii) exact Poisson-subsampled \textbf{DP-SGD} (Eq.~\ref{eq:dpsgd}, noise also applied on empty lots) calibrated by numerical subsampled-Gaussian RDP accounting \cite{Mironov2017_rdp} for $\epsilon\in\{10,3,1,0.5,0.2\}$. Variability is measured over \textbf{five independent stratified train--test resamples} (not one fixed split). The black-box honest-but-curious adversary $\mathcal{A}_{\text{bb}}$ is audited with loss-threshold MIA \cite{Yeom2018_overfitting} and the online shadow-model LiRA \cite{Carlini2022_LiRA} ($M=64$ shadows, per-example variance shrunk 50/50 toward the pooled variance), reporting AUROC and TPR@1\%FPR (Table~\ref{tab:empirical_benchmark}, Fig.~\ref{fig:empirical_tradeoff}).
+
+\begin{table*}[t]
+\caption{Dual-Cohort Empirical Clinical AI Benchmark (Poisson $q=0.032$, $T=300$, $\lambda=10^{-4}$, $\delta=10^{-4}$; mean $\pm$ SD over five independent stratified 50/50 train--test resamples; $M=64$ online LiRA shadow models; LiRA column reports AUROC and TPR@1\%FPR): Non-DP, Clip-Only Ablation, and DP-SGD Utility, Subgroup Fairness, and Tail Privacy Auditing}
+\label{tab:empirical_benchmark}
+\centering
+\fontsize{6.6pt}{7.8pt}\selectfont
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+\textbf{Regime} & \textbf{$\sigma$} & \textbf{Test AUROC} & \textbf{Majority} & \textbf{Minority} & \textbf{Gap $\Delta$ (/ Small Min.)} & \textbf{Loss-MIA} & \textbf{LiRA AUROC (TPR@1\%)} \\
+\midrule
+\multicolumn{8}{@{}p{\textwidth}@{}}{\textit{\textbf{Panel A: Controlled EHDS-Style Synthetic Cohort} ($N=4{,}000$, $N_{\text{train}}=2{,}000$, $L=64$, $d=243$, exact $12.0\%$ minority; $\Delta=\text{Maj.}-\text{Min.}$)}} \\
+Non-DP (no clip) & 0.00 & $0.766 \pm 0.014$ & $0.770 \pm 0.011$ & $0.747 \pm 0.038$ & $+0.023 \pm 0.029$ & $0.533$ & $0.571 \pm 0.011$ ($2.08\%$) \\
+Clip-Only ($C=1.0$) & 0.00 & $0.782 \pm 0.017$ & $0.801 \pm 0.014$ & $0.641 \pm 0.043$ & $+0.159 \pm 0.032$ & $0.532$ & $0.590 \pm 0.009$ ($2.24\%$) \\
+DP-SGD ($\epsilon=10.0$) & 0.70 & $0.781 \pm 0.014$ & $0.801 \pm 0.010$ & $0.636 \pm 0.043$ & $+0.165 \pm 0.033$ & $0.529$ & $0.574 \pm 0.004$ ($2.30\%$) \\
+DP-SGD ($\epsilon=3.0$) & 1.19 & $0.772 \pm 0.011$ & $0.792 \pm 0.007$ & $0.625 \pm 0.040$ & $+0.167 \pm 0.034$ & $0.528$ & $0.549 \pm 0.004$ ($1.57\%$) \\
+DP-SGD ($\epsilon=1.0$) & 2.65 & $0.730 \pm 0.007$ & $0.749 \pm 0.004$ & $0.590 \pm 0.042$ & $+0.159 \pm 0.040$ & $0.522$ & $0.517 \pm 0.010$ ($0.99\%$) \\
+DP-SGD ($\epsilon=0.5$) & 4.99 & $0.659 \pm 0.016$ & $0.674 \pm 0.014$ & $0.547 \pm 0.051$ & $+0.128 \pm 0.044$ & $0.515$ & $0.499 \pm 0.006$ ($1.07\%$) \\
+DP-SGD ($\epsilon=0.2$) & 12.11 & $0.565 \pm 0.022$ & $0.573 \pm 0.018$ & $0.504 \pm 0.054$ & $+0.070 \pm 0.041$ & $0.505$ & $0.503 \pm 0.007$ ($1.09\%$) \\
+\midrule
+\multicolumn{8}{@{}p{\textwidth}@{}}{\textit{\textbf{Panel B: Real EHR --- Diabetes 130-US Hospitals} \cite{Strack2014_diabetes130} ($N=6{,}000$, $N_{\text{train}}=3{,}000$, $L=96$, $d=124$ public-bounded features; Maj.\ Caucasian, Min.\ Non-Caucasian; last value: Hispanic/Asian/Other AUROC)}} \\
+Non-DP (no clip) & 0.00 & $0.619 \pm 0.005$ & $0.616 \pm 0.007$ & $0.625 \pm 0.016$ & $-0.008 \pm 0.020$ / $0.654$ & $0.518$ & $0.526 \pm 0.007$ ($1.56\%$) \\
+Clip-Only ($C=1.0$) & 0.00 & $0.611 \pm 0.008$ & $0.604 \pm 0.008$ & $0.631 \pm 0.011$ & $-0.027 \pm 0.010$ / $0.674$ & $0.509$ & $0.522 \pm 0.006$ ($1.35\%$) \\
+DP-SGD ($\epsilon=10.0$) & 0.70 & $0.608 \pm 0.006$ & $0.601 \pm 0.006$ & $0.630 \pm 0.009$ & $-0.029 \pm 0.008$ / $0.675$ & $0.509$ & $0.521 \pm 0.006$ ($1.15\%$) \\
+DP-SGD ($\epsilon=3.0$) & 1.19 & $0.606 \pm 0.007$ & $0.599 \pm 0.007$ & $0.628 \pm 0.009$ & $-0.029 \pm 0.007$ / $0.676$ & $0.509$ & $0.518 \pm 0.004$ ($1.13\%$) \\
+DP-SGD ($\epsilon=1.0$) & 2.65 & $0.598 \pm 0.007$ & $0.592 \pm 0.008$ & $0.619 \pm 0.007$ & $-0.028 \pm 0.006$ / $0.676$ & $0.508$ & $0.518 \pm 0.007$ ($1.12\%$) \\
+DP-SGD ($\epsilon=0.5$) & 4.99 & $0.585 \pm 0.007$ & $0.579 \pm 0.007$ & $0.604 \pm 0.007$ & $-0.025 \pm 0.007$ / $0.669$ & $0.508$ & $0.504 \pm 0.005$ ($0.98\%$) \\
+DP-SGD ($\epsilon=0.2$) & 12.11 & $0.555 \pm 0.009$ & $0.550 \pm 0.008$ & $0.569 \pm 0.015$ & $-0.019 \pm 0.011$ / $0.645$ & $0.506$ & $0.502 \pm 0.004$ ($0.92\%$) \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.80, every node/.style={font=\scriptsize}]
+\draw[thick, -{Stealth[scale=0.8]}] (0,0) -- (6.5,0) node[right] {Regime};
+\draw[thick, -{Stealth[scale=0.8]}] (0,0) -- (0,3.85) node[above] {AUROC};
+\foreach \val in {0.50,0.60,0.70,0.80} {
+    \pgfmathsetmacro{\yy}{9.0*(\val-0.45)}
+    \draw[gray!25] (0,\yy) -- (6.25,\yy);
+    \draw (0,\yy) -- (-0.1,\yy) node[left] {\val};
+}
+\draw[black!45, densely dashed, thin] (0,0.45) -- (6.25,0.45);
+\foreach \x/\xl in {0.30/Non, 1.25/Clip, 2.20/10, 3.15/3.0, 4.10/1.0, 5.05/0.5, 6.00/0.2} {
+    \draw (\x,0) -- (\x,-0.1) node[below] {\xl};
+}
+\draw[blue!80!black, thick] plot coordinates {(0.30,2.88) (1.25,3.16) (2.20,3.16) (3.15,3.08) (4.10,2.69) (5.05,2.02) (6.00,1.11)};
+\draw[blue!80!black, thin] (0.30,2.78) -- (0.30,2.98); \fill[blue!80!black] (0.30,2.88) circle (1.5pt);
+\draw[blue!80!black, thin] (1.25,3.03) -- (1.25,3.28); \fill[blue!80!black] (1.25,3.16) circle (1.5pt);
+\draw[blue!80!black, thin] (2.20,3.07) -- (2.20,3.25); \fill[blue!80!black] (2.20,3.16) circle (1.5pt);
+\draw[blue!80!black, thin] (3.15,3.01) -- (3.15,3.15); \fill[blue!80!black] (3.15,3.08) circle (1.5pt);
+\draw[blue!80!black, thin] (4.10,2.65) -- (4.10,2.73); \fill[blue!80!black] (4.10,2.69) circle (1.5pt);
+\draw[blue!80!black, thin] (5.05,1.90) -- (5.05,2.14); \fill[blue!80!black] (5.05,2.02) circle (1.5pt);
+\draw[blue!80!black, thin] (6.00,0.94) -- (6.00,1.28); \fill[blue!80!black] (6.00,1.11) circle (1.5pt);
+\draw[red!80!black, thick, dashed] plot coordinates {(0.30,2.67) (1.25,1.72) (2.20,1.67) (3.15,1.58) (4.10,1.26) (5.05,0.87) (6.00,0.48)};
+\draw[red!80!black, thin] (0.30,2.33) -- (0.30,3.02); \fill[red!80!black] (0.30,2.67) circle (1.5pt);
+\draw[red!80!black, thin] (1.25,1.33) -- (1.25,2.11); \fill[red!80!black] (1.25,1.72) circle (1.5pt);
+\draw[red!80!black, thin] (2.20,1.29) -- (2.20,2.06); \fill[red!80!black] (2.20,1.67) circle (1.5pt);
+\draw[red!80!black, thin] (3.15,1.22) -- (3.15,1.94); \fill[red!80!black] (3.15,1.58) circle (1.5pt);
+\draw[red!80!black, thin] (4.10,0.88) -- (4.10,1.64); \fill[red!80!black] (4.10,1.26) circle (1.5pt);
+\draw[red!80!black, thin] (5.05,0.42) -- (5.05,1.33); \fill[red!80!black] (5.05,0.87) circle (1.5pt);
+\draw[red!80!black, thin] (6.00,0.00) -- (6.00,0.97); \fill[red!80!black] (6.00,0.48) circle (1.5pt);
+\draw[green!50!black, thick, densely dotted] plot coordinates {(0.30,1.09) (1.25,1.26) (2.20,1.11) (3.15,0.90) (4.10,0.60) (5.05,0.44) (6.00,0.48)};
+\draw[green!50!black, thin] (0.30,0.99) -- (0.30,1.18); \fill[green!50!black] (0.30,1.09) circle (1.5pt);
+\draw[green!50!black, thin] (1.25,1.18) -- (1.25,1.34); \fill[green!50!black] (1.25,1.26) circle (1.5pt);
+\draw[green!50!black, thin] (2.20,1.08) -- (2.20,1.15); \fill[green!50!black] (2.20,1.11) circle (1.5pt);
+\draw[green!50!black, thin] (3.15,0.86) -- (3.15,0.93); \fill[green!50!black] (3.15,0.90) circle (1.5pt);
+\draw[green!50!black, thin] (4.10,0.51) -- (4.10,0.70); \fill[green!50!black] (4.10,0.60) circle (1.5pt);
+\draw[green!50!black, thin] (5.05,0.39) -- (5.05,0.49); \fill[green!50!black] (5.05,0.44) circle (1.5pt);
+\draw[green!50!black, thin] (6.00,0.42) -- (6.00,0.54); \fill[green!50!black] (6.00,0.48) circle (1.5pt);
+
+\draw[blue!80!black, thick] (3.45, 3.62) -- (3.90, 3.62) node[right, black, font=\tiny] {Majority AUROC};
+\draw[red!80!black, thick, dashed] (3.45, 3.36) -- (3.90, 3.36) node[right, black, font=\tiny] {Minority (12\%) AUROC};
+\draw[green!50!black, thick, densely dotted] (3.45, 3.10) -- (3.90, 3.10) node[right, black, font=\tiny] {Online LiRA AUROC};
+\end{tikzpicture}
+\caption{Cohort~A DP-SGD privacy--utility--fairness trade-off ($\delta=10^{-4}$, mean $\pm$ 1~SD over five stratified resamples; ordered categorical regimes, not a linear scale; dashed line: random-guess floor $0.50$). Clipping alone opens the gap; DP noise drives LiRA to $0.50$ at $\epsilon\le 0.5$ while the minority curve collapses toward chance.}
+\label{fig:empirical_tradeoff}
+\end{figure}
+
+
+\textit{3) Testing AI Act Art.~4a(1)(a): can DP-synthetic data replace sensitive data for bias auditing?} Condition (a) requires sensitive attributes only if synthetic or anonymized data cannot fulfil bias detection. We test this directly: using Cohort~A's DP-SGD ($\epsilon=1.0$) models, we build per-(subgroup, label) synthetic audit sets from clipped Gaussian-noised counts, first and second moments ($(\epsilon_{\text{syn}},\delta)$-DP by parallel composition across the four disjoint cells and sequential composition of three queries per cell), then estimate the subgroup gap $\hat\Delta$ and compare it with the true $\Delta_{\text{real}}$ (Table~\ref{tab:art4a_synthetic}).
+
+\begin{table}[htbp]
+\caption{Art.~4a(1)(a) Test: Bias-Gap Estimation from $(\epsilon_{\text{syn}},\delta)$-DP Synthetic Audit Data (Target: Cohort~A DP-SGD $\epsilon=1.0$ model; true gap $\Delta_{\text{real}}=+0.159$)}
+\label{tab:art4a_synthetic}
+\centering
+\fontsize{6.4pt}{7.6pt}\selectfont\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Synthetic audit set} & \textbf{Est.\ gap $\hat\Delta$} & \textbf{Syn.\ Maj./Min.} & \textbf{$|\hat\Delta-\Delta_{\text{real}}|$} \\
+\midrule
+Non-private synthetic & $+0.179 \pm 0.049$ & 0.735/0.556 & $0.029 \pm 0.020$ \\
+DP, $\epsilon_{\text{syn}}=10.0$ & $+0.154 \pm 0.052$ & 0.720/0.566 & $0.061 \pm 0.024$ \\
+DP, $\epsilon_{\text{syn}}=3.0$ & $+0.172 \pm 0.085$ & 0.714/0.542 & $0.047 \pm 0.013$ \\
+DP, $\epsilon_{\text{syn}}=1.0$ & $+0.064 \pm 0.188$ & 0.722/0.658 & $0.143 \pm 0.143$ \\
+DP, $\epsilon_{\text{syn}}=0.5$ & $-0.185 \pm 0.099$ & 0.653/0.838 & $0.344 \pm 0.073$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Five operational findings emerge from Tables~\ref{tab:empirical_benchmark}--\ref{tab:art4a_synthetic} and Fig.~\ref{fig:empirical_tradeoff}. \textbf{(i) Clipping, not noise, creates the initial disparity (Cohort~A).} Starting near parity under Non-DP ($\Delta=+0.023\pm0.029$), clipping alone raises the gap to $+0.159\pm0.032$ (minority AUROC $0.747\to0.641$) at zero formal privacy; adding noise down to $\epsilon=1.0$ leaves $\Delta$ essentially unchanged ($+0.159$). At $\epsilon\le0.5$ the gap \emph{shrinks} only because both subgroups collapse toward chance (minority $0.504$ at $\epsilon=0.2$): utility is lost for everyone, not equalized. Given SDs of $0.03$--$0.05$, differences between adjacent $\epsilon$ values should not be over-interpreted. \textbf{(ii) Tail privacy.} Clip-Only raises LiRA to $0.590$ (2.24\% TPR@1\%FPR, vs.\ 2.08\% for Non-DP); DP noise suppresses it to $0.517$ (0.99\%) at $\epsilon=1.0$ and chance at $\epsilon\le0.5$, whereas average loss-threshold AUROC varies only $0.532\to0.505$, confirming that tail metrics are the more diagnostic audit under EDPB Opinion~28/2024. Absolute leakage is modest for this low-capacity linear model; LiRA on deep or generative models remains future work. \textbf{(iii) Real EHR: a negative result for disparate degradation.} On \textit{Diabetes 130-US} the baseline gap is slightly negative and stays so (Non-DP $-0.008$, $\epsilon=0.2$: $-0.019$); from Clip-Only to $\epsilon=0.2$ majority AUROC falls by $0.054$, Non-Caucasian by $0.062$ and Hispanic/Asian/Other by $0.029$ (SD up to $0.025$)---\emph{no} disproportionate minority erosion for this weak ($\approx0.62$ AUROC) linear model. The stylized disparity of Cohort~A (where minorities carry distinct, rarely-seen signal) therefore does not automatically transfer to real EHRs; Tension~2 is conditional on model capacity and subgroup signal structure, and must be measured per deployment. \textbf{(iv) Quasi-identifier collapse is cohort-robust} (Section~VIII.A.1), and Cohort~B LiRA leakage is near chance already without DP ($0.526$, 1.56\% TPR@1\%). \textbf{(v) DP-synthetic bias auditing is reliable only at large budgets.} Non-private synthetic data estimates the gap with error $0.029$; error is $0.061$--$0.047$ at $\epsilon_{\text{syn}}\in\{10,3\}$, but at $\epsilon_{\text{syn}}\le1$ it reaches $0.143$--$0.344$ and the estimated gap even changes sign. Thus condition~(a) of Art.~4a is empirically defensible only if the synthetic audit set is generated with a generous budget; at strict budgets, real sensitive data is needed to detect bias---precisely the case the exception was designed for. These results are for a small linear model and a simple Gaussian-moment generator; they illustrate, not prove, the necessity threshold.
+
+\section{Practical Guidelines for Practitioners}
+From a security auditing and Data Protection Officer (DPO) perspective, de-identification cannot remain an abstract statistical concept. Under Article 35 GDPR, high-risk processing architectures require a formal Data Protection Impact Assessment (DPIA) where pseudonymization serves as a primary risk mitigation control. Cybersecurity audits conducted under Directive (EU) 2022/2555 (NIS2 Article 21) and ISO/IEC 27001:2022 likewise require verifiable technical evidence rather than informal policy declarations. Drawing upon European Union Agency for Cybersecurity (ENISA) guidance on pseudonymisation techniques \cite{ENISA2021_pseudo}, the EDPB Guidelines 01/2025 consultation draft \cite{EDPB2025_G01}, and international standards (ISO/IEC 27701:2025 \cite{ISO27701_2025} and ISO/IEC 27559:2022 \cite{ISO27559_2022}), Fig.~\ref{fig:decision_flowchart} and Table~\ref{tab:checklist} outline an operational compliance framework spanning statutory scoping, mathematical bounds, and cryptographic lifecycle management.
+
+This engineering architecture also informs incident handling and supervisory notification workflows, subject to strict statutory boundaries. In the event of unauthorized database exfiltration, activating the data-subject notification exemption under Article 34(3)(a) GDPR requires technical measures---in particular \textit{full record-level encryption} with keys isolated in certified HSM perimeters---that render the exfiltrated personal data cryptographically \textit{unintelligible} to unauthorized actors; substituting only direct identifiers while leaving clinical or demographic payloads in cleartext does not satisfy Article 34(3)(a). Moreover, Article 34(3)(a) waives neither supervisory authority notification under Article 33 GDPR (72h) when residual risk persists nor notification obligations triggered by availability loss in ransomware incidents. Likewise, while significant cyber threats remain subject to early warning (24h) and notification (72h) mandates to national CSIRTs under NIS2 Article 23 \cite{NIS2_2022}, verifiable encryption and key-isolation controls under Article 21(2)(h) materially contain confidentiality exposure and strengthen auditable accountability against supervisory penalties.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+    auto,
+    stage/.style={rectangle, draw=black!80, fill=blue!8, rounded corners=2pt, text width=5.2cm, minimum height=0.72cm, font=\small\bfseries, align=center},
+    stepbox/.style={rectangle, draw=black!60, fill=white, rounded corners=1.5pt, text width=5.0cm, minimum height=1.65cm, font=\scriptsize, align=left},
+    flowarrow/.style={-{Stealth[scale=1.0]}, thick, color=blue!75!black}
+]
+\node[stage] (s1) {Stage 1: Statutory Scoping \& Identifiability};
+\node[stepbox, below=0.2cm of s1] (b1) {
+    $\bullet$ \textbf{GDPR Regime}: Recital 26 vs Art. 4(5); EDPB 01/2025 (draft) domain.\\
+    $\bullet$ \textbf{EU AI Act}: Bias testing under Art. 4a (ex Art. 10(5); Reg. 2026/1744).\\
+    $\bullet$ \textbf{NIS2 \& DORA}: Critical/financial ICT hygiene (NIS2 Art. 21; DORA Arts. 5--16).\\
+    $\bullet$ \textbf{CJEU Doctrine}: Perspective test (\textit{EDPS v. SRB}; \textit{Schrems II} transfers).
+};
+
+\node[stage, right=0.7cm of s1] (s2) {Stage 2: Mathematical PETs Enforcement};
+\node[stepbox, below=0.2cm of s2] (b2) {
+    $\bullet$ \textbf{Query Endpoints}: $(\epsilon, \delta)$-DP with context-calibrated $\epsilon$ and $\delta \ll 1/|D|$.\\
+    $\bullet$ \textbf{ML / Generative AI}: DP-SGD clipping ($C$) + subgroup bias \& LiRA TPR@1\% audits (EDPB Op. 28/2024).\\
+    $\bullet$ \textbf{Operational DBs}: Full encryption + salted HMAC with HSM key separation (ISO 20889).
+};
+
+\node[stage, right=0.7cm of s2] (s3) {Stage 3: ISO/IEC Governance \& Lifecycle};
+\node[stepbox, below=0.2cm of s3] (b3) {
+    $\bullet$ \textbf{ISO 27001:2022 / 27701:2025}: A.8.24 / A.3.26 HSM key isolation (FIPS 140-3).\\
+    $\bullet$ \textbf{EHDS Alignment}: SPE secure execution enclaves (Art. 73).\\
+    $\bullet$ \textbf{ISO 27559 / DPIA}: Recurring re-identification review (GDPR Art. 35; A.1.2.6).\\
+    $\bullet$ \textbf{Retention \& Erasure}: Off-chain deletion + key destruction (GDPR Art. 17; EDPB 02/2025 v2.0).
+};
+
+\draw[flowarrow] (s1) -- (s2);
+\draw[flowarrow] (s2) -- (s3);
+\draw[flowarrow] (b1) -- (b2);
+\draw[flowarrow] (b2) -- (b3);
+\end{tikzpicture}
+\caption{End-to-end engineering and governance workflow for privacy-preserving data pipelines under EU regulations (including Regulation (EU) 2026/1744) and ISO/IEC standards.}
+\label{fig:decision_flowchart}
+\end{figure*}
+
+\begin{table}[htbp]
+\caption{Practical Compliance and Governance Checklist with Role Assignment}
+\label{tab:checklist}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{1.3cm}@{}}
+\toprule
+\textbf{No.} & \textbf{Audit Control Check} & \textbf{Legal / ISO Basis} & \textbf{Target Role} \\
+\midrule
+1. & Master keys isolated in certified HSMs (FIPS 140-3 / CC EAL4+); full record encryption & GDPR 32, 34(3)(a) / NIS2 21(2)(h) / ISO/IEC 27001:2022 A.8.24 / ISO 27701:2025 A.3.26 & CISO / SecOps \\
+2. & Mathematical bounds recorded in DPIA ($\epsilon, \delta \ll 1/|D|, k$) & GDPR 35 / Recital 26 / ISO 20889 / ISO 27701:2025 A.1.2.6 & Privacy Eng. / DPO \\
+3. & Models stress-tested against LiRA (TPR@1\%FPR), AIA, and subgroup bias & AI Act Art. 4a (ex 10(5)) / EDPB Op. 28/2024 / ISO 42001 & AI / ML Lead \\
+4. & Data-sharing agreements prohibit re-identification (distinct from Art. 28 processor DPAs) & CJEU C-413/23 P / \textit{Schrems II} / GDPR Recital 26 \& Art. 28 & Legal / DPO \\
+5. & Off-chain deletion plus verifiable key destruction upon retention expiry & GDPR 17 / EDPB 02/2025 (v2.0) / ISO/IEC 27001:2022 A.8.10 & SecOps / Auditor \\
+6. & Recurring re-identification risk audits \& DPIA review & ISO 27559 / ISO 27701:2025 A.1.4.6 / GDPR 35 & DPO / Lead Auditor \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Threats to Validity and Limitations}
+To ensure methodological transparency in accordance with PRISMA 2020 guidelines, we identify four principal threats to the validity of this systematic review:
+
+\subsection{Construct Validity}
+Construct validity concerns whether operational review metrics accurately capture high-level legal and technical concepts. While statutory concepts such as ``means reasonably likely to be used'' (GDPR Recital 26) are inherently contextual and qualitative, we mapped them to formal mathematical definitions ($\epsilon$-differential privacy, $k$-anonymity bounds, and ISO/IEC 20889 classifications). Although this technical translation aligns with leading literature \cite{Peng2026_ipag002, StallaBourdillon2025_err}, supervisory authorities may enforce discretionary qualitative interpretations that diverge from strict algorithmic parameters.
+
+\subsection{Internal Validity and Selection Bias}
+Internal validity reflects the accuracy of study identification and empirical evaluation. Automated harvesting (executed 19 November 2026) combined three open scholarly indexes (Crossref, OpenAlex, and PubMed; $n=786$ raw records) with explicit query reporting, dual-author independent screening with third-author consensus arbitration, itemized PRISMA 2020 Item~16a full-text exclusions, per-study quality appraisal with sensitivity verification, a parallel targeted DOI-seeding branch ($n=6$, $20.7\%$ of the corpus), and exclusion of preprints, predatory venues, and non-EU regional outliers. Five methodological limitations remain: (1) Crossref's \texttt{query=} parameter performs tokenized relevance ranking rather than strict nested Boolean parsing, relevance-capped API windows (\texttt{rows=25}, \texttt{per-page=25}, \texttt{retmax=30}) trade exhaustive recall for precision compared with proprietary paywalled indexes (Scopus, Web of Science, HeinOnline), and PubMed ultimately yielded zero retained studies after EU full-text eligibility screening; (2) enforcing IC2 (archival journals only) systematically excludes top-tier computer security and machine learning conference proceedings (IEEE S\&P, ACM CCS, USENIX Security, NeurIPS, KDD) from the 29-study SLR count---mitigated here by anchoring mathematical definitions, end-to-end DP engineering, DP fairness mitigations, and LiRA auditing directly in foundational benchmarks \cite{Abadi2016_dpsgd, Mironov2017_rdp, Shokri2017_mia, Yeom2018_overfitting, Balle2018_analytic, Bagdasaryan2019_disparate, Xu2021_dpsgd_fairness, Carlini2022_LiRA, Ponomareva2023_dpml}; (3) dual-author screening resolved disagreements through qualitative consensus without logging a retrospective numerical Cohen's $\kappa$ statistic; (4) while our benchmark eliminates preprocessing leakage via public WHO/CMS clinical bounds, evaluates five independent stratified train--test resamples, audits tail privacy with $M=64$ LiRA shadow models, and validates DP-synthetic bias auditing under AI Act Article~4a(1)(a), it evaluates regularized logistic/quadratic classifiers rather than deep neural architectures; and (5) Cohort~B uses US hospital EHRs (\textit{Diabetes 130-US Hospitals}, ICD-9) whose coding granularity differs slightly from European ICD-10/11 registries.
+
+\subsection{External Validity and Generalizability}
+Our findings are primarily anchored in European Union data protection legislation (GDPR, EU AI Act as amended by Regulation (EU) 2026/1744, NIS2, EHDS) and international ISO/IEC standards. While EU privacy frameworks exert substantial global normative influence (the ``Brussels Effect''), jurisdictions operating under sector-specific privacy regimes (such as US HIPAA/FTC rules or Asian data governance frameworks) apply differing identifiability thresholds, requiring jurisdictional adaptations of our decision framework.
+
+\subsection{Temporal and Search Boundary Limitations}
+Our literature corpus covers 1 January 2021 to 3 November 2026 and incorporates primary regulatory developments published prior to that cut-off, including the July 2026 Digital Omnibus on AI (Regulation (EU) 2026/1744) and final Version 2.0 of EDPB Guidelines 02/2025 on blockchain processing. Because final post-consultation adoption of EDPB Guidelines 01/2025 on pseudonymisation, harmonized CEN-CENELEC AI Act technical standards, and EHDS implementing acts remain underway ahead of the revised December 2027 and August 2028 high-risk enforcement milestones, subsequent guidance from the EDPB or European AI Office may further refine operational thresholds beyond our census date.
+
+\section{Conclusion}
+This systematic literature review evaluated the legal, mathematical, and architectural convergence governing data de-identification under modern European data protection law across 29 EU-aligned peer-reviewed journal studies and a reproducible dual-cohort clinical privacy benchmark. The historical paradigm treating information as either strictly personal or permanently non-personal has been rendered untenable by high-dimensional computation and auxiliary linkage channels. European judicial rulings, particularly \textit{Breyer} and \textit{EDPS v. SRB}, formally establish that identifiability is a perspective-dependent property governed by plausible re-identification avenues and key separation, while our dual-cohort empirical benchmark---spanning both an EHDS-style synthetic cohort and $69{,}569$ real unique patients from \textit{Diabetes 130-US Hospitals}---shows that key separation alone leaves quasi-identifier uniqueness at $86.3\%$ ($d=7$) on real hospital records and $100\%$ on the synthetic cohort; that per-sample clipping alone, before any noise, creates the disparity observed in the stylized cohort ($\Delta=+0.023\to+0.159$); that calibrated DP noise suppresses online LiRA tail leakage to chance at $\epsilon\le0.5$; that, on real EHR data and a linear model, no disproportionate minority degradation was observed (a negative result showing that Tension~2 is model- and data-dependent); and that DP-synthetic bias auditing under Art.~4a(1)(a) fails at $\epsilon_{\text{syn}}\le1$, where real sensitive data remain necessary.
+
+The regulatory rollout of Regulation (EU) 2024/1689 (EU AI Act, as amended by the July 2026 Digital Omnibus on AI, Regulation (EU) 2026/1744), Directive (EU) 2022/2555 (NIS2), and Regulation (EU) 2025/327 (EHDS) elevates pseudonymization, cryptographic computation, and differentially private modeling from elective security enhancements into affirmative legal obligations. Meeting these statutory mandates while preserving utility and fairness requires transitioning away from static redaction toward continuous, verifiable privacy engineering anchored in ISO/IEC 27001:2022, standalone ISO/IEC 27701:2025, 20889, 27559, and 42001.
+
+Future research should focus on multi-hospital European EHDS empirical benchmarks establishing quantitative thresholds for recipient-relative identifiability, tail-FPR privacy auditing, and fairness-aware DP accounting, enabling European supervisory authorities and engineers to align on predictable, standardized verification metrics.
+
+\section*{Data and Code Availability}
+All replication artifacts---including the PRISMA 2020 multi-database retrieval script, the 786-record metadata snapshot, the completed PRISMA 2020 27-item checklist, the zero-dependency dual-cohort DP-SGD/LiRA clinical benchmark, exact numerical outputs, and the complete BibTeX database---are publicly released under the MIT License at \url{https://tinyurl.com/269besda}.
+
+\FloatBarrier
+\bibliographystyle{IEEEtran}
+\begingroup
+\renewcommand{\footnotesize}{\fontsize{7.5pt}{8.6pt}\selectfont}
+\def\IEEEbibitemsep{0pt plus 0.2pt}
+\bibliography{references}
+\endgroup
+
+\end{document}

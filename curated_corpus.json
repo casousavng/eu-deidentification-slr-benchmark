@@ -1,0 +1,720 @@
+[
+  {
+    "doi": "10.2478/jazcas-2025-0017",
+    "title": "MasKIT – Anonymization and Pseudonymization of Czech Legal Texts",
+    "journal": "Journal of Linguistics/Jazykovedný casopis",
+    "year": 2025,
+    "authors": [
+      "Jiří Mírovský",
+      "Tereza Novotná",
+      "Barbora Hladká"
+    ],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "Walter de Gruyter GmbH",
+    "matched_queries": [
+      "(\"anonymization\" OR \"pseudonymization\") GDPR \"identifiability\"",
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.1093/idpl/ipac008",
+    "title": "The GDPR and unstructured data: is anonymization possible?",
+    "journal": "International Data Privacy Law",
+    "year": 2022,
+    "authors": [
+      "Emily M Weitzenboeck",
+      "Pierre Lison",
+      "Malgorzata Cyndecka",
+      "Malcolm Langford"
+    ],
+    "type": "journal-article",
+    "cites": 43,
+    "publisher": "Oxford University Press (OUP)",
+    "matched_queries": [
+      "(\"anonymization\" OR \"pseudonymization\") GDPR \"identifiability\"",
+      "GDPR \"anonymization\" \"re-identification\" risk",
+      "synthetic data \"anonymization\" GDPR privacy"
+    ]
+  },
+  {
+    "doi": "10.1093/idpl/ipag002",
+    "title": "Anonymization in healthcare AI under GDPR: measurable privacy protection and global implications",
+    "journal": "International Data Privacy Law",
+    "year": 2026,
+    "authors": [
+      "Jui Jen Peng",
+      "I-Chun Chen"
+    ],
+    "type": "journal-article",
+    "cites": 2,
+    "publisher": "Oxford University Press (OUP)",
+    "matched_queries": [
+      "(\"anonymization\" OR \"pseudonymization\") GDPR \"identifiability\"",
+      "GDPR \"anonymization\" \"re-identification\" risk",
+      "synthetic data \"anonymization\" GDPR privacy",
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.23939/csn2024.02.179",
+    "title": "ANONYMIZATION OF DATA USING BLOCKCHAIN TECHNOLOGY: A MODEL FOR DATA LIFECYCLE MANAGEMENT TO ENSURE TRANSPARENCY AND COMPLIANCE WITH GDPR",
+    "journal": "Computer systems and network",
+    "year": 2024,
+    "authors": [
+      "A. S. Pavliv"
+    ],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "Lviv Polytechnic National University",
+    "matched_queries": [
+      "(\"anonymization\" OR \"pseudonymization\") GDPR \"identifiability\"",
+      "GDPR \"anonymization\" \"re-identification\" risk",
+      "synthetic data \"anonymization\" GDPR privacy"
+    ]
+  },
+  {
+    "doi": "10.23939/csn2024.02.173",
+    "title": "ANONYMIZATION OF DATA USING BLOCKCHAIN TECHNOLOGY: A MODEL FOR DATA LIFECYCLE MANAGEMENT TO ENSURE TRANSPARENCY AND COMPLIANCE WITH GDPR",
+    "journal": "Computer systems and network",
+    "year": 2024,
+    "authors": [
+      "A. S. Pavliv"
+    ],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "Lviv Polytechnic National University",
+    "matched_queries": [
+      "(\"anonymization\" OR \"pseudonymization\") GDPR \"identifiability\"",
+      "GDPR \"anonymization\" \"re-identification\" risk",
+      "synthetic data \"anonymization\" GDPR privacy"
+    ]
+  },
+  {
+    "doi": "10.23939/acps2025.02.173",
+    "title": "Blockchain-Based Anonymization Methods with Smart Contract for Data Expiry: Toward GDPR-Compliant Lifecycle Management",
+    "journal": "Advances in Cyber-Physical Systems",
+    "year": 2025,
+    "authors": [
+      "Andrii Pavliv"
+    ],
+    "type": "journal-article",
+    "cites": 1,
+    "publisher": "Lviv Polytechnic National University",
+    "matched_queries": [
+      "(\"anonymization\" OR \"pseudonymization\") GDPR \"identifiability\"",
+      "GDPR \"anonymization\" \"re-identification\" risk"
+    ]
+  },
+  {
+    "doi": "10.30574/ijsra.2025.14.1.0116",
+    "title": "Automated data anonymization tools to comply with GDPR regulations, processing billions of data points stored across multiple cloud environments",
+    "journal": "International Journal of Science and Research Archive",
+    "year": 2025,
+    "authors": [
+      "Krupal Gangapatnam"
+    ],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "GSC Online Press",
+    "matched_queries": [
+      "(\"anonymization\" OR \"pseudonymization\") GDPR \"identifiability\"",
+      "GDPR \"anonymization\" \"re-identification\" risk",
+      "synthetic data \"anonymization\" GDPR privacy"
+    ]
+  },
+  {
+    "doi": "10.1016/s2666-1683(22)02252-2",
+    "title": "Deep learning video anonymization: Breaking GDPR boundaries in robotic urology",
+    "journal": "European Urology Open Science",
+    "year": 2022,
+    "authors": [
+      "P. De Backer",
+      "J. Simoens",
+      "K. Mestdagh",
+      "C.A. Bravi",
+      "L. Sarchi",
+      "A. Mottaran",
+      "M. Paciotti",
+      "R. Farinha",
+      "M. Peraire Lores",
+      "S. Puliatti",
+      "A. Piro",
+      "R. De Groote",
+      "C. Van Praet",
+      "K. Decaestecker",
+      "A. Mottrie"
+    ],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "Elsevier BV",
+    "matched_queries": [
+      "(\"anonymization\" OR \"pseudonymization\") GDPR \"identifiability\""
+    ]
+  },
+  {
+    "doi": "10.51788/tsul.lr.5.1./tcyn1311",
+    "title": "De-identification and anonymization: legal and technical approaches",
+    "journal": "Tsul legal report",
+    "year": 2024,
+    "authors": [
+      "Sardor Mamanazarov"
+    ],
+    "type": "journal-article",
+    "cites": 7,
+    "publisher": "Tashkent State University of Law",
+    "matched_queries": [
+      "GDPR \"anonymization\" \"re-identification\" risk"
+    ]
+  },
+  {
+    "doi": "10.26717/bjstr.2026.67.010465",
+    "title": "Data Protection and Information Security in Prehospital Emergency Care: A Literature Review of GDPR and ISO 27001",
+    "journal": "Biomedical Journal of Scientific &amp; Technical Research",
+    "year": 2026,
+    "authors": [
+      "Emmanouil Zoulias"
+    ],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "Biomedical Research Network, LLC",
+    "matched_queries": [
+      "pseudonymization \"GDPR\" \"data protection\" \"technical measures\""
+    ]
+  },
+  {
+    "doi": "10.31449/inf.v50i8.12385",
+    "title": "A Multi-Dimensional Empirical Evaluation of k-Anonymity, Centralized and Local Differential Privacy, and Federated Learning for Personal Data Protection in Big Data Scenarios",
+    "journal": "Informatica",
+    "year": 2026,
+    "authors": [
+      "Yuan Li",
+      "Shuai Yuan"
+    ],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "Slovenian Association Informatika",
+    "matched_queries": [
+      "\"k-anonymity\" \"differential privacy\" GDPR \"de-identification\""
+    ]
+  },
+  {
+    "doi": "10.21552/aire/2026/3/5",
+    "title": "AI Use in Medical Decision-Making Facing the GDPR and AI Act Human Oversight Requirements",
+    "journal": "Journal of AI Law and Regulation",
+    "year": 2026,
+    "authors": [
+      "N. Bontridder"
+    ],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "Lexxion Verlag",
+    "matched_queries": [
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.3390/telecom6040079",
+    "title": "Assessing Compliance in Child-Facing High-Risk AI IoT Devices: Legal Obligations Under the EU’s AI Act and GDPR",
+    "journal": "Telecom",
+    "year": 2025,
+    "authors": [
+      "Mohammed Rashed",
+      "Yasser Essa"
+    ],
+    "type": "journal-article",
+    "cites": 3,
+    "publisher": "MDPI AG",
+    "matched_queries": [
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.57230/ejplt242acn",
+    "title": "La tutela dei dati biometrici tra GDPR e AI ACT.",
+    "journal": "European Journal of Privacy Law &amp; Technologies",
+    "year": 2024,
+    "authors": [
+      "Anna Carla Nazzaro"
+    ],
+    "type": "journal-article",
+    "cites": 1,
+    "publisher": "Suor Orsola Benincasa Università Editrice",
+    "matched_queries": [
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.21552/aire/2024/2/4",
+    "title": "The Interplay between the AI Act and the GDPR:",
+    "journal": "Journal of AI Law and Regulation",
+    "year": 2024,
+    "authors": [
+      "E. Drouard",
+      "O. Kurochkina",
+      "R. Schlich",
+      "D. Ozturk"
+    ],
+    "type": "journal-article",
+    "cites": 2,
+    "publisher": "Lexxion Verlag",
+    "matched_queries": [
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.1007/s12027-025-00865-5",
+    "title": "AI-based credit scoring at the intersection of GDPR and AI Act: lessons from the SCHUFA judgment",
+    "journal": "ERA Forum",
+    "year": 2025,
+    "authors": [
+      "Madeleine Müller"
+    ],
+    "type": "journal-article",
+    "cites": 1,
+    "publisher": "Springer Science and Business Media LLC",
+    "matched_queries": [
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.21552/aire/2025/1/6",
+    "title": "Déjà vu? An Analysis of Explanations Concerning Decision-Making Under the GDPR and the AI Act",
+    "journal": "Journal of AI Law and Regulation",
+    "year": 2025,
+    "authors": [
+      "A. Häuselmann"
+    ],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "Lexxion Verlag",
+    "matched_queries": [
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.21552/aire/2024/3/6",
+    "title": "The Interplay between the AI Act and the GDPR:",
+    "journal": "Journal of AI Law and Regulation",
+    "year": 2024,
+    "authors": [
+      "E. Drouard",
+      "O. Kurochkina",
+      "R. Schlich",
+      "D. Ozturk"
+    ],
+    "type": "journal-article",
+    "cites": 1,
+    "publisher": "Lexxion Verlag",
+    "matched_queries": [
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.69554/ulbo5448",
+    "title": "Harmonising risk assessments for high-risk AI systems under the GDPR and the AI Act",
+    "journal": "Journal of Data Protection &amp; Privacy",
+    "year": 2025,
+    "authors": [
+      "Przemysław (Shemy) Gruchała",
+      "Lucrezia Nicosia",
+      "Monika Zięciak"
+    ],
+    "type": "journal-article",
+    "cites": 1,
+    "publisher": "Henry Stewart Publications",
+    "matched_queries": [
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.1007/s43681-025-00754-0",
+    "title": "Non-discrimination law, the GDPR, the AI act and the - now withdrawn - AI liability directive proposal offering gateways to pre-trial knowledge of algorithmic discrimination",
+    "journal": "AI and Ethics",
+    "year": 2025,
+    "authors": [
+      "Ljupcho Grozdanovski"
+    ],
+    "type": "journal-article",
+    "cites": 4,
+    "publisher": "Springer Science and Business Media LLC",
+    "matched_queries": [
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.55092/let20250004",
+    "title": "Negotiating ethical and technological ought in AI governance law: a SCOT analysis of GDPR Articles 22/25 and EU AI Act Recital 27",
+    "journal": "Law, Ethics &amp; Technology",
+    "year": 2025,
+    "authors": [
+      "Nabila Khwaja",
+      "Amal Robay"
+    ],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "ELS Publishing Co. Limited",
+    "matched_queries": [
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.1016/j.cose.2025.104628",
+    "title": "AI algorithms under scrutiny: GDPR, DSA, AI Act and CRA as pillars for algorithmic security and privacy in the European Union",
+    "journal": "Computers &amp; Security",
+    "year": 2025,
+    "authors": [
+      "Marta Beltrán"
+    ],
+    "type": "journal-article",
+    "cites": 12,
+    "publisher": "Elsevier BV",
+    "matched_queries": [
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.1080/17579961.2026.2633677",
+    "title": "AI data governance – overlaps between the AI Act and the GDPR",
+    "journal": "Law, Innovation and Technology",
+    "year": 2026,
+    "authors": [
+      "Hajo Michael Holtz",
+      "Jonas Ledendal"
+    ],
+    "type": "journal-article",
+    "cites": 4,
+    "publisher": "Informa UK Limited",
+    "matched_queries": [
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.5604/01.3001.0055.9523",
+    "title": "General-purpose AI models: on the tension between model generality and transparency under the AI act and the GDPR",
+    "journal": "Roczniki Administracji i Prawa",
+    "year": 2026,
+    "authors": [
+      "Joanna Łuczak-Tarka"
+    ],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "Index Copernicus",
+    "matched_queries": [
+      "\"AI Act\" GDPR anonymization pseudonymization"
+    ]
+  },
+  {
+    "doi": "10.3390/info17040326",
+    "title": "Systemic Data Bias in Real-World AI Systems: Technical Failures, Legal Gaps, and the Limits of the EU AI Act",
+    "journal": "Information",
+    "year": 2026,
+    "authors": [
+      "Theodoros Falelakis",
+      "Asimina Dimara",
+      "Christos-Nikolaos Anagnostopoulos"
+    ],
+    "type": "journal-article",
+    "cites": 2,
+    "publisher": "MDPI AG",
+    "matched_queries": [
+      "\"AI Act\" \"synthetic data\" \"bias detection\""
+    ]
+  },
+  {
+    "doi": "10.1017/err.2025.10033",
+    "title": "Automation Bias in the AI Act: On the Legal Implications of Attempting to De-Bias Human Oversight of AI",
+    "journal": "European Journal of Risk Regulation",
+    "year": 2025,
+    "authors": [
+      "Johann Laux",
+      "Hannah Ruschemeier"
+    ],
+    "type": "journal-article",
+    "cites": 22,
+    "publisher": "Cambridge University Press (CUP)",
+    "matched_queries": [
+      "\"AI Act\" \"synthetic data\" \"bias detection\""
+    ]
+  },
+  {
+    "doi": "10.5296/ijrd.v11i2.22486",
+    "title": "Bridging AI Innovation and Cybersecurity: Generative AI's Contribution to NIS2 Compliance",
+    "journal": "International Journal of Regional Development",
+    "year": 2024,
+    "authors": [
+      "Christos P. Beretas",
+      "Athanasios Davalas"
+    ],
+    "type": "journal-article",
+    "cites": 4,
+    "publisher": "Macrothink Institute, Inc.",
+    "matched_queries": [
+      "\"NIS2\" pseudonymization encryption cybersecurity"
+    ]
+  },
+  {
+    "doi": "10.1093/cybsec/tyaf028",
+    "title": "Pseudonymization and reporters’ protection by design in the EU whistleblower directive",
+    "journal": "Journal of Cybersecurity",
+    "year": 2025,
+    "authors": [
+      "Mirosław Kutyłowski",
+      "Gabriel Wechta"
+    ],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "Oxford University Press (OUP)",
+    "matched_queries": [
+      "\"NIS2\" pseudonymization encryption cybersecurity"
+    ]
+  },
+  {
+    "doi": "10.29119/1641-3466.2025.235.26",
+    "title": "Adapting the NIST Cybersecurity Framework for NIS2 compliance in the water and wastewater sector",
+    "journal": "Scientific Papers of Silesian University of Technology Organization and Management Series",
+    "year": 2025,
+    "authors": [],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "Politechnika Slaska - Silesian University of Technology",
+    "matched_queries": [
+      "\"NIS2\" pseudonymization encryption cybersecurity"
+    ]
+  },
+  {
+    "doi": "10.20998/3083-6298.2025.03.05",
+    "title": "TRANSFORMATION OF THE REGULATORY AND LEGAL FRAMEWORK  FOR CYBERSECURITY IN UKRAINE: ANALYSIS OF COMPLIANCE WITH THE REQUIREMENTS OF THE NIS2 DIRECTIVE AND THE CYBERSECURITY ACT",
+    "journal": "Terra security",
+    "year": 2025,
+    "authors": [
+      "Olena Krainiuk",
+      "Serhii Yevseiev",
+      "Natalia Didenko",
+      "Mykhailo Piksasov"
+    ],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "National Technical University Kharkiv Polytechnic Institute",
+    "matched_queries": [
+      "\"NIS2\" pseudonymization encryption cybersecurity"
+    ]
+  },
+  {
+    "doi": "10.18280/ijsse.140523",
+    "title": "Assessing Indonesian MSMEs' Awareness of Personal Data Protection by PDP Law and ISO/IEC 27001:2013",
+    "journal": "International Journal of Safety and Security Engineering",
+    "year": 2024,
+    "authors": [
+      "Endah Fuji Astuti",
+      "Achmad Nizar Hidayanto",
+      "Sabila Nurwardani",
+      "Ailsa Zayyan Salsabila"
+    ],
+    "type": "journal-article",
+    "cites": 2,
+    "publisher": "International Information and Engineering Technology Association",
+    "matched_queries": [
+      "\"NIS2\" \"ISO/IEC 27001\" \"data protection\""
+    ]
+  },
+  {
+    "doi": "10.3390/technologies14050273",
+    "title": "A GPT-Based Assessment of Alignment Between Privacy Legal Frameworks &amp; ISO/IEC 27701:2025: A Latin American Case Study",
+    "journal": "Technologies",
+    "year": 2026,
+    "authors": [
+      "David Cevallos-Salas",
+      "José Estrada-Jiménez",
+      "Danny S. Guamán"
+    ],
+    "type": "journal-article",
+    "cites": 0,
+    "publisher": "MDPI AG",
+    "matched_queries": [
+      "\"ISO/IEC 27701\" \"GDPR\" pseudonymization \"privacy information management\""
+    ]
+  },
+  {
+    "doi": "10.1080/19393555.2023.2270984",
+    "title": "Information security failures identified and measured – ISO/IEC 27001:2013 controls ranked based on GDPR penalty case analysis",
+    "journal": "Information Security Journal: A Global Perspective",
+    "year": 2024,
+    "authors": [
+      "M. Suorsa",
+      "P. Helo"
+    ],
+    "type": "journal-article",
+    "cites": 7,
+    "publisher": "Informa UK Limited",
+    "matched_queries": [
+      "\"ISO/IEC 27701\" \"GDPR\" pseudonymization \"privacy information management\""
+    ]
+  },
+  {
+    "doi": "10.56553/popets-2023-0088",
+    "title": "Data Security on the Ground: Investigating Technical and Legal Requirements under the GDPR",
+    "journal": "Proceedings on Privacy Enhancing Technologies",
+    "year": 2023,
+    "authors": [
+      "Tina Marjanov",
+      "Maria Konstantinou",
+      "Magdalena Jóźwiak",
+      "Dayana Spagnuelo"
+    ],
+    "type": "journal-article",
+    "cites": 7,
+    "publisher": "Privacy Enhancing Technologies Symposium Advisory Board",
+    "matched_queries": [
+      "manual_high_impact_seed"
+    ]
+  },
+  {
+    "doi": "10.1016/j.clsr.2021.105574",
+    "title": "The case against ‘Narrow’ price parity clauses",
+    "journal": "Computer Law &amp; Security Review",
+    "year": 2021,
+    "authors": [
+      "Vikas Kathuria",
+      "Mark-Oliver Mackenrodt"
+    ],
+    "type": "journal-article",
+    "cites": 2,
+    "publisher": "Elsevier BV",
+    "matched_queries": [
+      "manual_high_impact_seed"
+    ]
+  },
+  {
+    "doi": "10.1109/access.2023.3324288",
+    "title": "Preserving Privacy in Arabic Judgments: AI-Powered Anonymization for Enhanced Legal Data Privacy",
+    "journal": "IEEE Access",
+    "year": 2023,
+    "authors": [
+      "Taoufiq El Moussaoui",
+      "Loqman Chakir",
+      "Jaouad Boumhidi"
+    ],
+    "type": "journal-article",
+    "cites": 9,
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "matched_queries": [
+      "manual_high_impact_seed"
+    ]
+  },
+  {
+    "doi": "10.1016/j.clsr.2022.105658",
+    "title": "Fairness by awareness? On the inclusion of protected features in algorithmic decisions",
+    "journal": "Computer Law &amp; Security Review",
+    "year": 2022,
+    "authors": [
+      "Hanna Hoffmann",
+      "Verena Vogt",
+      "Marc P. Hauer",
+      "Katharina Zweig"
+    ],
+    "type": "journal-article",
+    "cites": 5,
+    "publisher": "Elsevier BV",
+    "matched_queries": [
+      "manual_high_impact_seed"
+    ]
+  },
+  {
+    "doi": "10.1145/3593013.3594038",
+    "title": "Your Browsing History May Cost You: A Framework for Discovering Differential Pricing in Non-Transparent Markets",
+    "journal": "2023 ACM Conference on Fairness Accountability and Transparency",
+    "year": 2023,
+    "authors": [
+      "Aditya Karan",
+      "Naina Balepur",
+      "Hari Sundaram"
+    ],
+    "type": "proceedings-article",
+    "cites": 3,
+    "publisher": "ACM",
+    "matched_queries": [
+      "manual_high_impact_seed"
+    ]
+  },
+  {
+    "doi": "10.1109/sp46214.2022.9833777",
+    "title": "Formal Model-Driven Discovery of Bluetooth Protocol Design Vulnerabilities",
+    "journal": "2022 IEEE Symposium on Security and Privacy (SP)",
+    "year": 2022,
+    "authors": [
+      "Jianliang Wu",
+      "Ruoyu Wu",
+      "Dongyan Xu",
+      "Dave Jing Tian",
+      "Antonio Bianchi"
+    ],
+    "type": "proceedings-article",
+    "cites": 37,
+    "publisher": "IEEE",
+    "matched_queries": [
+      "manual_high_impact_seed"
+    ]
+  },
+  {
+    "doi": "10.1007/s10559-021-00404-3",
+    "title": "Documentation in the ISO/IEC 27701 Standard",
+    "journal": "Cybernetics and Systems Analysis",
+    "year": 2021,
+    "authors": [
+      "O. M. Fal’"
+    ],
+    "type": "journal-article",
+    "cites": 5,
+    "publisher": "Springer Science and Business Media LLC",
+    "matched_queries": [
+      "manual_high_impact_seed"
+    ]
+  },
+  {
+    "doi": "10.1365/s43439-025-00154-4",
+    "title": "Cybersecurity of critical infrastructure in europe: the NIS2 directive in focus",
+    "journal": "International Cybersecurity Law Review",
+    "year": 2025,
+    "authors": [
+      "Fabian Teichmann"
+    ],
+    "type": "journal-article",
+    "cites": 15,
+    "publisher": "Springer Fachmedien Wiesbaden GmbH",
+    "matched_queries": [
+      "manual_high_impact_seed"
+    ]
+  },
+  {
+    "doi": "10.7238/idp.v0i33.376366",
+    "title": "Las normas ISO/IEC como mecanismos de responsabilidad proactiva en el Reglamento General de Protección de Datos",
+    "journal": "IDP. Revista de Internet, Derecho y Política",
+    "year": 2021,
+    "authors": [
+      "Jorge Agustín Viguri Cordero"
+    ],
+    "type": "journal-article",
+    "cites": 1,
+    "publisher": "Fundacio per la Universitat Oberta de Catalunya",
+    "matched_queries": [
+      "manual_high_impact_seed"
+    ]
+  },
+  {
+    "doi": "10.1016/j.ijcip.2025.100805",
+    "title": "Developing security metrics for space systems: A study considering the NIST Cybersecurity Framework 2.0 and the NIS2",
+    "journal": "International Journal of Critical Infrastructure Protection",
+    "year": 2025,
+    "authors": [
+      "Francesco Casaril",
+      "Letterio Galletta"
+    ],
+    "type": "journal-article",
+    "cites": 6,
+    "publisher": "Elsevier BV",
+    "matched_queries": [
+      "manual_high_impact_seed"
+    ]
+  }
+]

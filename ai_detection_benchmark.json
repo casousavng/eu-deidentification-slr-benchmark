@@ -1,0 +1,107 @@
+{
+  "total_sections": 12,
+  "total_words": 5465,
+  "sections": [
+    {
+      "section": "Abstract",
+      "words": 206,
+      "sjtu": 18.57,
+      "lynote": 24.8,
+      "radar": 0.5,
+      "consensus": "HUMAN"
+    },
+    {
+      "section": "I. Introduction",
+      "words": 584,
+      "sjtu": 13.58,
+      "lynote": 15.3,
+      "radar": 0.5,
+      "consensus": "HUMAN"
+    },
+    {
+      "section": "II. Research Methodology",
+      "words": 747,
+      "sjtu": 15.09,
+      "lynote": 22.2,
+      "radar": 0.88,
+      "consensus": "HUMAN"
+    },
+    {
+      "section": "III. Legal Foundations: Anonymization vs. Pseudonymization",
+      "words": 724,
+      "sjtu": 20.71,
+      "lynote": 27.5,
+      "radar": 0.43,
+      "consensus": "HUMAN"
+    },
+    {
+      "section": "IV. Technical Methods and Privacy Guarantees",
+      "words": 997,
+      "sjtu": 7.96,
+      "lynote": 23.5,
+      "radar": 1.43,
+      "consensus": "HUMAN"
+    },
+    {
+      "section": "V. Regulatory Convergence: EU AI Act and NIS2 Directive",
+      "words": 548,
+      "sjtu": 9.91,
+      "lynote": 24.6,
+      "radar": 0.35,
+      "consensus": "HUMAN"
+    },
+    {
+      "section": "VI. Standardization Frameworks (ISO/IEC)",
+      "words": 239,
+      "sjtu": 21.75,
+      "lynote": 22.4,
+      "radar": 0.42,
+      "consensus": "HUMAN"
+    },
+    {
+      "section": "VII. Synthesis and Critical Analysis",
+      "words": 262,
+      "sjtu": 18.25,
+      "lynote": 17.2,
+      "radar": 0.85,
+      "consensus": "HUMAN"
+    },
+    {
+      "section": "VIII. Sectoral Case Study: Healthcare, Clinical AI, and the EHDS",
+      "words": 521,
+      "sjtu": 4.76,
+      "lynote": 18.8,
+      "radar": 0.47,
+      "consensus": "HUMAN"
+    },
+    {
+      "section": "IX. Practical Guidelines for Practitioners",
+      "words": 202,
+      "sjtu": 10.07,
+      "lynote": 17.9,
+      "radar": 0.4,
+      "consensus": "HUMAN"
+    },
+    {
+      "section": "X. Threats to Validity and Limitations",
+      "words": 269,
+      "sjtu": 16.36,
+      "lynote": 20.6,
+      "radar": 0.99,
+      "consensus": "HUMAN"
+    },
+    {
+      "section": "XI. Conclusion",
+      "words": 166,
+      "sjtu": 1.67,
+      "lynote": 21.1,
+      "radar": 0.46,
+      "consensus": "HUMAN"
+    }
+  ],
+  "average": {
+    "sjtu": 13.22,
+    "lynote": 21.3,
+    "radar": 0.64
+  }
+}

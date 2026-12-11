@@ -1,0 +1,574 @@
+[
+  {
+    "bib_key": "Weitzenboeck2022_ipac008",
+    "doi": "10.1093/idpl/ipac008",
+    "title": "The GDPR and unstructured data: is anonymization possible?",
+    "journal": "International Data Privacy Law",
+    "volume": "12",
+    "issue": "3",
+    "pages": "184-206",
+    "year": 2022,
+    "authors_full": [
+      "Emily M Weitzenboeck",
+      "Pierre Lison",
+      "Malgorzata Cyndecka",
+      "Malcolm Langford"
+    ],
+    "authors_bib": [
+      "Weitzenboeck, Emily M",
+      "Lison, Pierre",
+      "Cyndecka, Malgorzata",
+      "Langford, Malcolm"
+    ],
+    "publisher": "Oxford University Press (OUP)",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Jawed2026_ipag011",
+    "doi": "10.1093/idpl/ipag011",
+    "title": "Who owns re-identification risk? Recipient-relative identifiability and pseudonymized data after\n                    <i>EDPS v SRB</i>",
+    "journal": "International Data Privacy Law",
+    "volume": "16",
+    "issue": "3",
+    "pages": "",
+    "year": 2026,
+    "authors_full": [
+      "Maria Jawed",
+      "Girish R"
+    ],
+    "authors_bib": [
+      "Jawed, Maria",
+      "R, Girish"
+    ],
+    "publisher": "Oxford University Press (OUP)",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Mannekens2026_gplr2026004",
+    "doi": "10.54648/gplr2026004",
+    "title": "Case C-413/23 P, EDPS v. SRB: Reassessing the Role of Pseudonymization in Data Sharing?",
+    "journal": "Global Privacy Law Review",
+    "volume": "7",
+    "issue": "Issue 1",
+    "pages": "36-42",
+    "year": 2026,
+    "authors_full": [
+      "Julie Mannekens"
+    ],
+    "authors_bib": [
+      "Mannekens, Julie"
+    ],
+    "publisher": "Kluwer Law International BV",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Mamanazarov2024_tcyn1311",
+    "doi": "10.51788/tsul.lr.5.1./tcyn1311",
+    "title": "De-identification and anonymization: legal and technical approaches",
+    "journal": "Tsul legal report",
+    "volume": "5",
+    "issue": "1",
+    "pages": "25",
+    "year": 2024,
+    "authors_full": [
+      "Sardor Mamanazarov"
+    ],
+    "authors_bib": [
+      "Mamanazarov, Sardor"
+    ],
+    "publisher": "Tashkent State University of Law",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Marjanov2023_popets_2023_",
+    "doi": "10.56553/popets-2023-0088",
+    "title": "Data Security on the Ground: Investigating Technical and Legal Requirements under the GDPR",
+    "journal": "Proceedings on Privacy Enhancing Technologies",
+    "volume": "2023",
+    "issue": "3",
+    "pages": "405-417",
+    "year": 2023,
+    "authors_full": [
+      "Tina Marjanov",
+      "Maria Konstantinou",
+      "Magdalena Jóźwiak",
+      "Dayana Spagnuelo"
+    ],
+    "authors_bib": [
+      "Marjanov, Tina",
+      "Konstantinou, Maria",
+      "Jóźwiak, Magdalena",
+      "Spagnuelo, Dayana"
+    ],
+    "publisher": "Privacy Enhancing Technologies Symposium Advisory Board",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Mrovsk2025_jazcas_2025_",
+    "doi": "10.2478/jazcas-2025-0017",
+    "title": "MasKIT – Anonymization and Pseudonymization of Czech Legal Texts",
+    "journal": "Journal of Linguistics/Jazykovedný casopis",
+    "volume": "76",
+    "issue": "1",
+    "pages": "192-199",
+    "year": 2025,
+    "authors_full": [
+      "Jiří Mírovský",
+      "Tereza Novotná",
+      "Barbora Hladká"
+    ],
+    "authors_bib": [
+      "Mírovský, Jiří",
+      "Novotná, Tereza",
+      "Hladká, Barbora"
+    ],
+    "publisher": "Walter de Gruyter GmbH",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Peng2026_ipag002",
+    "doi": "10.1093/idpl/ipag002",
+    "title": "Anonymization in healthcare AI under GDPR: measurable privacy protection and global implications",
+    "journal": "International Data Privacy Law",
+    "volume": "16",
+    "issue": "2",
+    "pages": "",
+    "year": 2026,
+    "authors_full": [
+      "Jui Jen Peng",
+      "I-Chun Chen"
+    ],
+    "authors_bib": [
+      "Peng, Jui Jen",
+      "Chen, I-Chun"
+    ],
+    "publisher": "Oxford University Press (OUP)",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Li2026_inf_v50i8_12",
+    "doi": "10.31449/inf.v50i8.12385",
+    "title": "A Multi-Dimensional Empirical Evaluation of k-Anonymity, Centralized and Local Differential Privacy, and Federated Learning for Personal Data Protection in Big Data Scenarios",
+    "journal": "Informatica",
+    "volume": "50",
+    "issue": "8",
+    "pages": "",
+    "year": 2026,
+    "authors_full": [
+      "Yuan Li",
+      "Shuai Yuan"
+    ],
+    "authors_bib": [
+      "Li, Yuan",
+      "Yuan, Shuai"
+    ],
+    "publisher": "Slovenian Association Informatika",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Ekramifard2026_s10207_026_0",
+    "doi": "10.1007/s10207-026-01230-4",
+    "title": "Protection of the CGAN against membership inference attack using Differential Privacy",
+    "journal": "International Journal of Information Security",
+    "volume": "25",
+    "issue": "2",
+    "pages": "",
+    "year": 2026,
+    "authors_full": [
+      "Ala Ekramifard",
+      "Haleh Amintoosi",
+      "Seyed Amin Hosseini Seno"
+    ],
+    "authors_bib": [
+      "Ekramifard, Ala",
+      "Amintoosi, Haleh",
+      "Seno, Seyed Amin Hosseini"
+    ],
+    "publisher": "Springer Science and Business Media LLC",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "BenHamida2023_s11042_023_1",
+    "doi": "10.1007/s11042-023-17394-3",
+    "title": "Assessment of data augmentation, dropout with L2 Regularization and differential privacy against membership inference attacks",
+    "journal": "Multimedia Tools and Applications",
+    "volume": "83",
+    "issue": "15",
+    "pages": "44455-44484",
+    "year": 2023,
+    "authors_full": [
+      "Sana Ben Hamida",
+      "Hichem Mrabet",
+      "Faten Chaieb",
+      "Abderrazak Jemai"
+    ],
+    "authors_bib": [
+      "Ben Hamida, Sana",
+      "Mrabet, Hichem",
+      "Chaieb, Faten",
+      "Jemai, Abderrazak"
+    ],
+    "publisher": "Springer Science and Business Media LLC",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Moussaoui2023_access_2023_",
+    "doi": "10.1109/access.2023.3324288",
+    "title": "Preserving Privacy in Arabic Judgments: AI-Powered Anonymization for Enhanced Legal Data Privacy",
+    "journal": "IEEE Access",
+    "volume": "11",
+    "issue": "",
+    "pages": "117851-117864",
+    "year": 2023,
+    "authors_full": [
+      "Taoufiq El Moussaoui",
+      "Loqman Chakir",
+      "Jaouad Boumhidi"
+    ],
+    "authors_bib": [
+      "Moussaoui, Taoufiq El",
+      "Chakir, Loqman",
+      "Boumhidi, Jaouad"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Pavliv2024_csn2024_02_1",
+    "doi": "10.23939/csn2024.02.179",
+    "title": "ANONYMIZATION OF DATA USING BLOCKCHAIN TECHNOLOGY: A MODEL FOR DATA LIFECYCLE MANAGEMENT TO ENSURE TRANSPARENCY AND COMPLIANCE WITH GDPR",
+    "journal": "Computer systems and network",
+    "volume": "6",
+    "issue": "2",
+    "pages": "179-188",
+    "year": 2024,
+    "authors_full": [
+      "A. S. Pavliv"
+    ],
+    "authors_bib": [
+      "Pavliv, A. S."
+    ],
+    "publisher": "Lviv Polytechnic National University",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Holtz2026_17579961_202",
+    "doi": "10.1080/17579961.2026.2633677",
+    "title": "AI data governance – overlaps between the AI Act and the GDPR",
+    "journal": "Law, Innovation and Technology",
+    "volume": "18",
+    "issue": "1",
+    "pages": "380-409",
+    "year": 2026,
+    "authors_full": [
+      "Hajo Michael Holtz",
+      "Jonas Ledendal"
+    ],
+    "authors_bib": [
+      "Holtz, Hajo Michael",
+      "Ledendal, Jonas"
+    ],
+    "publisher": "Informa UK Limited",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Beltrn2025_j_cose_2025_",
+    "doi": "10.1016/j.cose.2025.104628",
+    "title": "AI algorithms under scrutiny: GDPR, DSA, AI Act and CRA as pillars for algorithmic security and privacy in the European Union",
+    "journal": "Computers &amp; Security",
+    "volume": "158",
+    "issue": "",
+    "pages": "104628",
+    "year": 2025,
+    "authors_full": [
+      "Marta Beltrán"
+    ],
+    "authors_bib": [
+      "Beltrán, Marta"
+    ],
+    "publisher": "Elsevier BV",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Gruchaa2025_ulbo5448",
+    "doi": "10.69554/ulbo5448",
+    "title": "Harmonising risk assessments for high-risk AI systems under the GDPR and the AI Act",
+    "journal": "Journal of Data Protection &amp; Privacy",
+    "volume": "7",
+    "issue": "4",
+    "pages": "359",
+    "year": 2025,
+    "authors_full": [
+      "Przemysław (Shemy) Gruchała",
+      "Lucrezia Nicosia",
+      "Monika Zięciak"
+    ],
+    "authors_bib": [
+      "Gruchała, Przemysław (Shemy)",
+      "Nicosia, Lucrezia",
+      "Zięciak, Monika"
+    ],
+    "publisher": "Henry Stewart Publications",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Bontridder2026_5",
+    "doi": "10.21552/aire/2026/3/5",
+    "title": "AI Use in Medical Decision-Making Facing the GDPR and AI Act Human Oversight Requirements",
+    "journal": "Journal of AI Law and Regulation",
+    "volume": "3",
+    "issue": "3",
+    "pages": "257-269",
+    "year": 2026,
+    "authors_full": [
+      "N. Bontridder"
+    ],
+    "authors_bib": [
+      "Bontridder, N."
+    ],
+    "publisher": "Lexxion Verlag",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Falelakis2026_info17040326",
+    "doi": "10.3390/info17040326",
+    "title": "Systemic Data Bias in Real-World AI Systems: Technical Failures, Legal Gaps, and the Limits of the EU AI Act",
+    "journal": "Information",
+    "volume": "17",
+    "issue": "4",
+    "pages": "326",
+    "year": 2026,
+    "authors_full": [
+      "Theodoros Falelakis",
+      "Asimina Dimara",
+      "Christos-Nikolaos Anagnostopoulos"
+    ],
+    "authors_bib": [
+      "Falelakis, Theodoros",
+      "Dimara, Asimina",
+      "Anagnostopoulos, Christos-Nikolaos"
+    ],
+    "publisher": "MDPI AG",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Laux2025_err_2025_100",
+    "doi": "10.1017/err.2025.10033",
+    "title": "Automation Bias in the AI Act: On the Legal Implications of Attempting to De-Bias Human Oversight of AI",
+    "journal": "European Journal of Risk Regulation",
+    "volume": "16",
+    "issue": "4",
+    "pages": "1519-1534",
+    "year": 2025,
+    "authors_full": [
+      "Johann Laux",
+      "Hannah Ruschemeier"
+    ],
+    "authors_bib": [
+      "Laux, Johann",
+      "Ruschemeier, Hannah"
+    ],
+    "publisher": "Cambridge University Press (CUP)",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Drouard2024_4",
+    "doi": "10.21552/aire/2024/2/4",
+    "title": "The Interplay between the AI Act and the GDPR:",
+    "journal": "Journal of AI Law and Regulation",
+    "volume": "1",
+    "issue": "2",
+    "pages": "164-176",
+    "year": 2024,
+    "authors_full": [
+      "E. Drouard",
+      "O. Kurochkina",
+      "R. Schlich",
+      "D. Ozturk"
+    ],
+    "authors_bib": [
+      "Drouard, E.",
+      "Kurochkina, O.",
+      "Schlich, R.",
+      "Ozturk, D."
+    ],
+    "publisher": "Lexxion Verlag",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Teichmann2025_s43439_025_0",
+    "doi": "10.1365/s43439-025-00154-4",
+    "title": "Cybersecurity of critical infrastructure in europe: the NIS2 directive in focus",
+    "journal": "International Cybersecurity Law Review",
+    "volume": "6",
+    "issue": "3",
+    "pages": "207-220",
+    "year": 2025,
+    "authors_full": [
+      "Fabian Teichmann"
+    ],
+    "authors_bib": [
+      "Teichmann, Fabian"
+    ],
+    "publisher": "Springer Fachmedien Wiesbaden GmbH",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Parlov2025_211823",
+    "doi": "10.60097/acig/211823",
+    "title": "Supply Chain Security and AI Risk Governance Model for Critical Infrastructure under NIS2, CER, and CRA",
+    "journal": "Applied Cybersecurity &amp; Internet Governance",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "year": 2025,
+    "authors_full": [
+      "Natalija Parlov",
+      "Gordan Akrap",
+      "Josip Esterhajer"
+    ],
+    "authors_bib": [
+      "Parlov, Natalija",
+      "Akrap, Gordan",
+      "Esterhajer, Josip"
+    ],
+    "publisher": "NASK National Research Institute",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Kutyowski2025_tyaf028",
+    "doi": "10.1093/cybsec/tyaf028",
+    "title": "Pseudonymization and reporters’ protection by design in the EU whistleblower directive",
+    "journal": "Journal of Cybersecurity",
+    "volume": "11",
+    "issue": "1",
+    "pages": "",
+    "year": 2025,
+    "authors_full": [
+      "Mirosław Kutyłowski",
+      "Gabriel Wechta"
+    ],
+    "authors_bib": [
+      "Kutyłowski, Mirosław",
+      "Wechta, Gabriel"
+    ],
+    "publisher": "Oxford University Press (OUP)",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Fal2021_s10559_021_0",
+    "doi": "10.1007/s10559-021-00404-3",
+    "title": "Documentation in the ISO/IEC 27701 Standard",
+    "journal": "Cybernetics and Systems Analysis",
+    "volume": "57",
+    "issue": "5",
+    "pages": "796-802",
+    "year": 2021,
+    "authors_full": [
+      "O. M. Fal’"
+    ],
+    "authors_bib": [
+      "Fal’, O. M."
+    ],
+    "publisher": "Springer Science and Business Media LLC",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "ViguriCordero2021_idp_v0i33_37",
+    "doi": "10.7238/idp.v0i33.376366",
+    "title": "Las normas ISO/IEC como mecanismos de responsabilidad proactiva en el Reglamento General de Protección de Datos",
+    "journal": "IDP. Revista de Internet, Derecho y Política",
+    "volume": "",
+    "issue": "33",
+    "pages": "",
+    "year": 2021,
+    "authors_full": [
+      "Jorge Agustín Viguri Cordero"
+    ],
+    "authors_bib": [
+      "Viguri Cordero, Jorge Agustín"
+    ],
+    "publisher": "Fundacio per la Universitat Oberta de Catalunya",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Suorsa2024_19393555_202",
+    "doi": "10.1080/19393555.2023.2270984",
+    "title": "Information security failures identified and measured – ISO/IEC 27001:2013 controls ranked based on GDPR penalty case analysis",
+    "journal": "Information Security Journal: A Global Perspective",
+    "volume": "33",
+    "issue": "3",
+    "pages": "285-306",
+    "year": 2024,
+    "authors_full": [
+      "M. Suorsa",
+      "P. Helo"
+    ],
+    "authors_bib": [
+      "Suorsa, M.",
+      "Helo, P."
+    ],
+    "publisher": "Informa UK Limited",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "CevallosSalas2026_technologies",
+    "doi": "10.3390/technologies14050273",
+    "title": "A GPT-Based Assessment of Alignment Between Privacy Legal Frameworks &amp; ISO/IEC 27701:2025: A Latin American Case Study",
+    "journal": "Technologies",
+    "volume": "14",
+    "issue": "5",
+    "pages": "273",
+    "year": 2026,
+    "authors_full": [
+      "David Cevallos-Salas",
+      "José Estrada-Jiménez",
+      "Danny S. Guamán"
+    ],
+    "authors_bib": [
+      "Cevallos-Salas, David",
+      "Estrada-Jiménez, José",
+      "Guamán, Danny S."
+    ],
+    "publisher": "MDPI AG",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Casaril2025_j_ijcip_2025",
+    "doi": "10.1016/j.ijcip.2025.100805",
+    "title": "Developing security metrics for space systems: A study considering the NIST Cybersecurity Framework 2.0 and the NIS2",
+    "journal": "International Journal of Critical Infrastructure Protection",
+    "volume": "51",
+    "issue": "",
+    "pages": "100805",
+    "year": 2025,
+    "authors_full": [
+      "Francesco Casaril",
+      "Letterio Galletta"
+    ],
+    "authors_bib": [
+      "Casaril, Francesco",
+      "Galletta, Letterio"
+    ],
+    "publisher": "Elsevier BV",
+    "type": "journal-article"
+  },
+  {
+    "bib_key": "Zoulias2026_bjstr_2026_6",
+    "doi": "10.26717/bjstr.2026.67.010465",
+    "title": "Data Protection and Information Security in Prehospital Emergency Care: A Literature Review of GDPR and ISO 27001",
+    "journal": "Biomedical Journal of Scientific &amp; Technical Research",
+    "volume": "67",
+    "issue": "2",
+    "pages": "",
+    "year": 2026,
+    "authors_full": [
+      "Emmanouil Zoulias"
+    ],
+    "authors_bib": [
+      "Zoulias, Emmanouil"
+    ],
+    "publisher": "Biomedical Research Network, LLC",
+    "type": "journal-article"
+  }
+]
