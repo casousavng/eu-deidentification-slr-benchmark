@@ -6,3 +6,6 @@ __pycache__/
 *.blg
 *.bbl
 *.synctex.gz
+.venv/
+data/
+.openalex_key

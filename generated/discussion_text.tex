@@ -1,0 +1,16 @@
+The empirical results sharpen four points that the doctrinal synthesis leaves open.
+
+\textit{Recipient-relative anonymity is payload-dependent.}
+\textit{EDPS v.\ SRB} makes key custody decisive for the sender and the recipient, but Equation~(\ref{eq:risk}) and E1 show that zero key risk is not enough. On real hospital and survey records, ordinary clinical quasi-identifiers drive sample uniqueness above 80\% (Cohort~B) and near 50\% (Cohort~C). Rocher et al.'s distinction between sample and population uniqueness matters: a 1\% release looks almost fully unique in-sample, yet only about three fifths (B) or one third (C) of those sample-unique records are unique in the full cohort. Controllers that rely on recipient-relative non-personal status therefore need a documented $\xi_{\mathrm{QI}}$ assessment, not only contractual key isolation.
+
+\textit{Clipping-driven disparity is real, but not automatic.}
+Tran et al.\ and Esipova et al.\ attributed much of DP-SGD's disparate impact to clipping \cite{Tran2021_fairnesslens, Esipova2023_disparate}. Cohort~A reproduces that mechanism under a controlled minority signal: clipping alone opens the gap, and noise at moderate $\varepsilon$ adds a further, model-dependent increase. Cohorts~B and~C do not reproduce a large clipping-driven minority penalty. On B, noise at $\varepsilon=1$ even moves the non-Caucasian gap slightly in the opposite direction while overall AUROC falls. The practical implication for Article~4a bias audits is that controllers cannot assume that DP training will worsen (or improve) a particular group's performance; they must measure it on the deployed model and data.
+
+\textit{Membership inference is not the binding constraint for these tabular models.}
+Online LiRA stays near chance across Non-DP and DP regimes (maximum AUROC $\LiraMaxAuc$). For the logistic and shallow MLP models studied here, Recital~26 and EDPB Opinion~28/2024 are more likely to bind through quasi-identifier linkage in released records, or through generator memorisation in synthetic pipelines, than through membership inference on the classifier itself. Deep generative or foundation models remain out of scope.
+
+\textit{Article~4a(1)(a) is an empirical necessity test, not a formal one.}
+Condition~(a) asks whether bias detection ``cannot be effectively fulfilled'' with synthetic or anonymised data. E3 treats that as a measurable claim: a generator passes only when it recovers both the magnitude and the ordering of the deployed model's subgroup gaps, relative to the sampling-noise floor of a real audit set of the same size. On Cohorts~B and~C, MST misses that floor at every budget. AIM and DP-CTGAN sometimes reduce the mean absolute error on one cohort, but the Spearman correlation with the real gaps is then near zero or negative. Article~4a(1)(f) therefore requires the controller to record the generator, the budget and the audit metric. A single $\varepsilon$ threshold does not decide the exception.
+
+\textit{Standards map cleanly once identifiers are verified.}
+Table~\ref{tab:iso} restricts itself to controls that can be checked against public summaries of ISO/IEC 27701:2025 and against the published texts of ISO/IEC 27001:2022, 20889:2018 and 42001:2023. ISO/IEC management-system certification remains evidence for Articles~24 and~32 GDPR; it is not an Article~42 seal.

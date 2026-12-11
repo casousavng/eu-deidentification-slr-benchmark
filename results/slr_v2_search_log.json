@@ -1,0 +1,859 @@
+{
+  "summary": {
+    "retrieved_at": "2026-12-11 14:41:42",
+    "window": [
+      "2021-01-01",
+      "2026-11-03"
+    ],
+    "pair_queries": 118,
+    "unique_works": 13035,
+    "pubmed_raw_hits": 789,
+    "pubmed_unique_new": 707
+  },
+  "queries": [
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"anonymization\" AND \"GDPR\"",
+      "n_crossref": 1000,
+      "n_openalex": 200
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"anonymization\" AND \"AI Act\"",
+      "n_crossref": 1000,
+      "n_openalex": 16
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"anonymization\" AND \"NIS2\"",
+      "n_crossref": 954,
+      "n_openalex": 3
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"anonymization\" AND \"European Health Data Space\"",
+      "n_crossref": 1000,
+      "n_openalex": 16
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"anonymization\" AND \"CJEU\"",
+      "n_crossref": 997,
+      "n_openalex": 12
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"anonymization\" AND \"Recital 26\"",
+      "n_crossref": 1000,
+      "n_openalex": 6
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"pseudonymization\" AND \"GDPR\"",
+      "n_crossref": 1000,
+      "n_openalex": 88
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"pseudonymization\" AND \"AI Act\"",
+      "n_crossref": 1000,
+      "n_openalex": 4
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"pseudonymization\" AND \"NIS2\"",
+      "n_crossref": 448,
+      "n_openalex": 1
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"pseudonymization\" AND \"European Health Data Space\"",
+      "n_crossref": 1000,
+      "n_openalex": 11
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"pseudonymization\" AND \"CJEU\"",
+      "n_crossref": 491,
+      "n_openalex": 11
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"pseudonymization\" AND \"Recital 26\"",
+      "n_crossref": 1000,
+      "n_openalex": 5
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"de-identification\" AND \"GDPR\"",
+      "n_crossref": 1000,
+      "n_openalex": 45
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"de-identification\" AND \"AI Act\"",
+      "n_crossref": 1000,
+      "n_openalex": 4
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"de-identification\" AND \"NIS2\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"de-identification\" AND \"European Health Data Space\"",
+      "n_crossref": 1000,
+      "n_openalex": 5
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"de-identification\" AND \"CJEU\"",
+      "n_crossref": 1000,
+      "n_openalex": 2
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"de-identification\" AND \"Recital 26\"",
+      "n_crossref": 1000,
+      "n_openalex": 1
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"differential privacy\" AND \"GDPR\"",
+      "n_crossref": 1000,
+      "n_openalex": 200
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"differential privacy\" AND \"AI Act\"",
+      "n_crossref": 1000,
+      "n_openalex": 29
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"differential privacy\" AND \"NIS2\"",
+      "n_crossref": 1000,
+      "n_openalex": 2
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"differential privacy\" AND \"European Health Data Space\"",
+      "n_crossref": 1000,
+      "n_openalex": 7
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"differential privacy\" AND \"CJEU\"",
+      "n_crossref": 1000,
+      "n_openalex": 1
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"differential privacy\" AND \"Recital 26\"",
+      "n_crossref": 1000,
+      "n_openalex": 1
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"synthetic data\" AND \"GDPR\"",
+      "n_crossref": 1000,
+      "n_openalex": 77
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"synthetic data\" AND \"AI Act\"",
+      "n_crossref": 1000,
+      "n_openalex": 24
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"synthetic data\" AND \"NIS2\"",
+      "n_crossref": 1000,
+      "n_openalex": 1
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"synthetic data\" AND \"European Health Data Space\"",
+      "n_crossref": 1000,
+      "n_openalex": 5
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"synthetic data\" AND \"CJEU\"",
+      "n_crossref": 1000,
+      "n_openalex": 1
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"synthetic data\" AND \"Recital 26\"",
+      "n_crossref": 1000,
+      "n_openalex": 1
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"k-anonymity\" AND \"GDPR\"",
+      "n_crossref": 1000,
+      "n_openalex": 25
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"k-anonymity\" AND \"AI Act\"",
+      "n_crossref": 1000,
+      "n_openalex": 1
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"k-anonymity\" AND \"NIS2\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"k-anonymity\" AND \"European Health Data Space\"",
+      "n_crossref": 1000,
+      "n_openalex": 1
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"k-anonymity\" AND \"CJEU\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"k-anonymity\" AND \"Recital 26\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"re-identification\" AND \"GDPR\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"re-identification\" AND \"AI Act\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"re-identification\" AND \"NIS2\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"re-identification\" AND \"European Health Data Space\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"re-identification\" AND \"CJEU\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"re-identification\" AND \"Recital 26\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"membership inference\" AND \"GDPR\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"membership inference\" AND \"AI Act\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"membership inference\" AND \"NIS2\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"membership inference\" AND \"European Health Data Space\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"membership inference\" AND \"CJEU\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TR",
+      "query": "\"membership inference\" AND \"Recital 26\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"anonymization\" AND \"ISO/IEC 27701\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"anonymization\" AND \"ISO/IEC 20889\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"anonymization\" AND \"ISO/IEC 27559\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"anonymization\" AND \"ISO/IEC 42001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"anonymization\" AND \"ISO/IEC 27001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"pseudonymization\" AND \"ISO/IEC 27701\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"pseudonymization\" AND \"ISO/IEC 20889\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"pseudonymization\" AND \"ISO/IEC 27559\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"pseudonymization\" AND \"ISO/IEC 42001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"pseudonymization\" AND \"ISO/IEC 27001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"de-identification\" AND \"ISO/IEC 27701\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"de-identification\" AND \"ISO/IEC 20889\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"de-identification\" AND \"ISO/IEC 27559\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"de-identification\" AND \"ISO/IEC 42001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"de-identification\" AND \"ISO/IEC 27001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"differential privacy\" AND \"ISO/IEC 27701\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"differential privacy\" AND \"ISO/IEC 20889\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"differential privacy\" AND \"ISO/IEC 27559\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"differential privacy\" AND \"ISO/IEC 42001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"differential privacy\" AND \"ISO/IEC 27001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"synthetic data\" AND \"ISO/IEC 27701\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"synthetic data\" AND \"ISO/IEC 20889\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"synthetic data\" AND \"ISO/IEC 27559\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"synthetic data\" AND \"ISO/IEC 42001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"synthetic data\" AND \"ISO/IEC 27001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"k-anonymity\" AND \"ISO/IEC 27701\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"k-anonymity\" AND \"ISO/IEC 20889\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"k-anonymity\" AND \"ISO/IEC 27559\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"k-anonymity\" AND \"ISO/IEC 42001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"k-anonymity\" AND \"ISO/IEC 27001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"re-identification\" AND \"ISO/IEC 27701\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"re-identification\" AND \"ISO/IEC 20889\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"re-identification\" AND \"ISO/IEC 27559\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"re-identification\" AND \"ISO/IEC 42001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"re-identification\" AND \"ISO/IEC 27001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"membership inference\" AND \"ISO/IEC 27701\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"membership inference\" AND \"ISO/IEC 20889\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"membership inference\" AND \"ISO/IEC 27559\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"membership inference\" AND \"ISO/IEC 42001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "TS",
+      "query": "\"membership inference\" AND \"ISO/IEC 27001\"",
+      "n_crossref": 1000,
+      "n_openalex": 1
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"GDPR\" AND \"ISO/IEC 27701\"",
+      "n_crossref": 1000,
+      "n_openalex": 11
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"GDPR\" AND \"ISO/IEC 20889\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"GDPR\" AND \"ISO/IEC 27559\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"GDPR\" AND \"ISO/IEC 42001\"",
+      "n_crossref": 1000,
+      "n_openalex": 14
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"GDPR\" AND \"ISO/IEC 27001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"AI Act\" AND \"ISO/IEC 27701\"",
+      "n_crossref": 1000,
+      "n_openalex": 2
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"AI Act\" AND \"ISO/IEC 20889\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"AI Act\" AND \"ISO/IEC 27559\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"AI Act\" AND \"ISO/IEC 42001\"",
+      "n_crossref": 1000,
+      "n_openalex": 84
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"AI Act\" AND \"ISO/IEC 27001\"",
+      "n_crossref": 1000,
+      "n_openalex": 4
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"NIS2\" AND \"ISO/IEC 27701\"",
+      "n_crossref": 1000,
+      "n_openalex": 1
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"NIS2\" AND \"ISO/IEC 20889\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"NIS2\" AND \"ISO/IEC 27559\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"NIS2\" AND \"ISO/IEC 42001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"NIS2\" AND \"ISO/IEC 27001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"European Health Data Space\" AND \"ISO/IEC 27701\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"European Health Data Space\" AND \"ISO/IEC 20889\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"European Health Data Space\" AND \"ISO/IEC 27559\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"European Health Data Space\" AND \"ISO/IEC 42001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"European Health Data Space\" AND \"ISO/IEC 27001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"CJEU\" AND \"ISO/IEC 27701\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"CJEU\" AND \"ISO/IEC 20889\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"CJEU\" AND \"ISO/IEC 27559\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"CJEU\" AND \"ISO/IEC 42001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"CJEU\" AND \"ISO/IEC 27001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"Recital 26\" AND \"ISO/IEC 27701\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"Recital 26\" AND \"ISO/IEC 20889\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"Recital 26\" AND \"ISO/IEC 27559\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"Recital 26\" AND \"ISO/IEC 42001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "Crossref+OpenAlex",
+      "block": "RS",
+      "query": "\"Recital 26\" AND \"ISO/IEC 27001\"",
+      "n_crossref": 1000,
+      "n_openalex": 0
+    },
+    {
+      "source": "PubMed",
+      "block": "P",
+      "query": "(GDPR OR \"European Health Data Space\" OR EHDS) AND (anonymization OR anonymisation OR pseudonymization OR pseudonymisation OR de-identification)",
+      "n": 566
+    },
+    {
+      "source": "PubMed",
+      "block": "P",
+      "query": "(\"differential privacy\" OR \"synthetic data\") AND (GDPR OR \"European Union\" OR Europe) AND (health OR clinical)",
+      "n": 121
+    },
+    {
+      "source": "PubMed",
+      "block": "P",
+      "query": "(\"AI Act\" OR \"Artificial Intelligence Act\") AND (privacy OR \"data protection\" OR GDPR)",
+      "n": 102
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+\subsection{E1: Quasi-identifier uniqueness}
+\label{sec:e1}
+Table~\ref{tab:e1} reports uniqueness as routine quasi-identifiers are added. On Cohort~B ($N=\EoneBN$), age, sex and race leave almost no unique records; adding admission type and primary diagnosis raises uniqueness to $\EoneBuniqFive\%$, and with seven quasi-identifiers $\EoneBuniqMax\%$ of patients are unique (mean prosecutor risk $\EoneBriskMax$). On Cohort~C ($N=\EoneCN$), eight survey quasi-identifiers leave $\EoneCuniqMax\%$ of respondents unique. These counts are sample uniqueness: they bound a prosecutor who already knows that the target is in the release \cite{Rocher2019_reid}.
+
+Table~\ref{tab:e1frac} separates sample from population uniqueness. In a 1\% sample of Cohort~B, $\EoneBsampOne\%$ of records are unique in the sample, but only $\EoneBpopOne\%$ of those sample-unique records are unique in the full cohort. The corresponding figures for Cohort~C are $\EoneCsampOne\%$ and $\EoneCpopOne\%$. Sample uniqueness therefore overstates population re-identification risk, yet even the population figure remains high once several clinical quasi-identifiers are released. Key separation alone ($\xi_{\mathrm{key}}=0$) does not make $\xi_{\mathrm{QI}}$ negligible on these data.
+
+\input{generated/tab_e1.tex}
+\input{generated/tab_e1frac.tex}
+
+\subsection{E2: Utility, fairness and the clipping--noise decomposition}
+Table~\ref{tab:e2} reports test AUROC and the primary-group AUROC gap under Non-DP, clip-only and DP-SGD. On the stylised Cohort~A, Non-DP logistic regression reaches AUROC~$\EtwoALRNondpAuc$ with gap $\EtwoALRNondpGap$; clip-only at $C^*$ widens the gap to $\EtwoALRClipGap$ while AUROC stays near $\EtwoALRClipAuc$; DP at $\varepsilon=1$ leaves the gap at $\EtwoALRDPoneGap$. The MLP shows the same pattern, with the gap rising from $\EtwoAMLPNondpGap$ (Non-DP) to $\EtwoAMLPClipGap$ (clip-only) and $\EtwoAMLPDPoneGap$ at $\varepsilon=1$.
+
+On the real cohorts the stylised disparity does not transfer. For Cohort~B (30-day readmission; primary group: non-Caucasian), Non-DP gaps are near zero ($\EtwoBLRNondpGap$ for logistic regression, $\EtwoBMLPNondpGap$ for the MLP). Clip-only changes them only marginally. At $\varepsilon=1$ the gaps remain small ($\EtwoBLRDPoneGap$, $\EtwoBMLPDPoneGap$) while overall AUROC falls from $\EtwoBLRNondpAuc$ to $\EtwoBLRDPoneAuc$ (logistic regression). On Cohort~C (diabetes status; primary group: low income), a baseline gap of about $\EtwoCLRNondpGap$ is already present under Non-DP and stays of similar magnitude under clipping and DP; utility declines gradually as $\varepsilon$ tightens.
+
+Table~\ref{tab:tests} tests the paired clipping and noise effects over the 20 resamples. On Cohort~A both clipping and noise widen the minority gap for both models (Holm-adjusted $p<0.05$). On Cohort~B, clipping slightly \emph{narrows} the non-Caucasian gap for logistic regression, and noise at $\varepsilon=1$ moves the gap further in the same direction; for the MLP, noise reduces the gap by about 0.02. On Cohort~C, clipping and noise effects on the low-income gap are small and mostly non-significant after Holm correction. Across $\EtwoNtests$ cohort--model--group tests, $\EtwoNsigClip$ clipping effects and $\EtwoNsigNoise$ noise effects remain significant after correction. Figure~\ref{fig:clip} shows that, without noise, varying $C$ alone already moves the Cohort~A gap, while Cohorts~B and~C stay near their Non-DP baselines.
+
+\input{generated/tab_e2.tex}
+\input{generated/tab_tests.tex}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{generated/fig_clip.pdf}
+\caption{Clip-only AUROC gap for the primary group as a function of the clipping norm $C$ (no DP noise). Dotted lines mark the Non-DP gap. Means and 95\% bootstrap intervals over 20 resamples.}
+\label{fig:clip}
+\end{figure*}
+
+\subsection{E2b: Membership inference}
+Table~\ref{tab:lira} summarises online LiRA. Across the completed regimes the maximum attack AUROC is $\LiraMaxAuc$ ($\LiraMaxWhere$). For the tabular logistic and MLP models used here, leakage is close to chance even without DP; DP does not create a large further reduction because there is little leakage to remove. Absolute TPR at 0.1\% FPR stays near the nominal floor. These results should not be extrapolated to deep image or language models, which are known to leak more under the same attack \cite{Carlini2022_LiRA}.
+
+\input{generated/tab_lira.tex}
+
+\subsection{E3: Article~4a(1)(a) and synthetic audit sets}
+\label{sec:e3}
+\input{generated/e3_results_body.tex}

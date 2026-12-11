@@ -1,0 +1,406 @@
+{
+  "B_diabetes130": {
+    "by_generator": [
+      {
+        "generator": "aim",
+        "eps": 1.0,
+        "abs_err": {
+          "mean": 0.026437021872192924,
+          "sd": 0.020011915801401617,
+          "ci95": [
+            0.021267395844171314,
+            0.031606647900214536
+          ]
+        },
+        "flag_agreement_pct": 60.0,
+        "sign_agreement_pct_nontrivial": 48.0,
+        "spearman_gap": -0.16799110864128927,
+        "n": 60
+      },
+      {
+        "generator": "aim",
+        "eps": 3.0,
+        "abs_err": {
+          "mean": 0.1729161547314446,
+          "sd": 0.134775279189199,
+          "ci95": [
+            0.1368230992675491,
+            0.20900921019534008
+          ]
+        },
+        "flag_agreement_pct": 40.0,
+        "sign_agreement_pct_nontrivial": 24.0,
+        "spearman_gap": NaN,
+        "n": 60
+      },
+      {
+        "generator": "aim",
+        "eps": 10.0,
+        "abs_err": {
+          "mean": 0.15888434845323277,
+          "sd": 0.11642901093871262,
+          "ci95": [
+            0.12430920007809435,
+            0.19345949682837119
+          ]
+        },
+        "flag_agreement_pct": 70.0,
+        "sign_agreement_pct_nontrivial": 60.0,
+        "spearman_gap": NaN,
+        "n": 60
+      },
+      {
+        "generator": "bootstrap",
+        "eps": 0.0,
+        "abs_err": {
+          "mean": 0.01431515484163418,
+          "sd": 0.0142722896935763,
+          "ci95": [
+            0.010628231460005274,
+            0.01800207822326309
+          ]
+        },
+        "flag_agreement_pct": 75.0,
+        "sign_agreement_pct_nontrivial": 96.0,
+        "spearman_gap": 0.7372047791053072,
+        "n": 60
+      },
+      {
+        "generator": "dpctgan",
+        "eps": 1.0,
+        "abs_err": {
+          "mean": 0.26766284367139254,
+          "sd": 0.22368824777466012,
+          "ci95": [
+            0.17320758059391156,
+            0.3621181067488735
+          ]
+        },
+        "flag_agreement_pct": 55.00000000000001,
+        "sign_agreement_pct_nontrivial": 16.0,
+        "spearman_gap": NaN,
+        "n": 60
+      },
+      {
+        "generator": "dpctgan",
+        "eps": 10.0,
+        "abs_err": {
+          "mean": 0.04303673864706734,
+          "sd": 0.05127766457045362,
+          "ci95": [
+            0.029790313264795233,
+            0.05628316402933945
+          ]
+        },
+        "flag_agreement_pct": 56.666666666666664,
+        "sign_agreement_pct_nontrivial": 56.00000000000001,
+        "spearman_gap": 0.024784662406223956,
+        "n": 60
+      },
+      {
+        "generator": "mst",
+        "eps": 0.5,
+        "abs_err": {
+          "mean": 0.10231858670870973,
+          "sd": 0.09796114900639677,
+          "ci95": [
+            0.07504602866674635,
+            0.1295911447506731
+          ]
+        },
+        "flag_agreement_pct": 46.666666666666664,
+        "sign_agreement_pct_nontrivial": 48.0,
+        "spearman_gap": NaN,
+        "n": 60
+      },
+      {
+        "generator": "mst",
+        "eps": 1.0,
+        "abs_err": {
+          "mean": 0.1568448305464936,
+          "sd": 0.08874662665277774,
+          "ci95": [
+            0.13107549636846846,
+            0.18261416472451872
+          ]
+        },
+        "flag_agreement_pct": 45.0,
+        "sign_agreement_pct_nontrivial": 36.0,
+        "spearman_gap": NaN,
+        "n": 60
+      },
+      {
+        "generator": "mst",
+        "eps": 3.0,
+        "abs_err": {
+          "mean": 0.18253809937402893,
+          "sd": 0.11863609748883493,
+          "ci95": [
+            0.14556848886163176,
+            0.2195077098864261
+          ]
+        },
+        "flag_agreement_pct": 55.00000000000001,
+        "sign_agreement_pct_nontrivial": 24.0,
+        "spearman_gap": NaN,
+        "n": 60
+      },
+      {
+        "generator": "mst",
+        "eps": 10.0,
+        "abs_err": {
+          "mean": 0.1758878195078431,
+          "sd": 0.11666344711568107,
+          "ci95": [
+            0.1395329301259981,
+            0.2122427088896881
+          ]
+        },
+        "flag_agreement_pct": 50.0,
+        "sign_agreement_pct_nontrivial": 24.0,
+        "spearman_gap": NaN,
+        "n": 60
+      }
+    ],
+    "real_gaps": [
+      {
+        "model": "logreg",
+        "group": "age_70plus",
+        "mean": 0.029961792975656477,
+        "std": 0.010879543165095812
+      },
+      {
+        "model": "logreg",
+        "group": "female",
+        "mean": -0.008838834161480635,
+        "std": 0.016062632104198414
+      },
+      {
+        "model": "logreg",
+        "group": "non_caucasian",
+        "mean": 0.0031958106170747015,
+        "std": 0.018220831204647705
+      },
+      {
+        "model": "mlp",
+        "group": "age_70plus",
+        "mean": 0.03043971541352606,
+        "std": 0.009649528640249911
+      },
+      {
+        "model": "mlp",
+        "group": "female",
+        "mean": -0.0048983292060811425,
+        "std": 0.01734772992624515
+      },
+      {
+        "model": "mlp",
+        "group": "non_caucasian",
+        "mean": 0.007631807571811899,
+        "std": 0.018788575974511678
+      }
+    ]
+  },
+  "C_brfss2015": {
+    "by_generator": [
+      {
+        "generator": "aim",
+        "eps": 1.0,
+        "abs_err": {
+          "mean": 0.0786457841092068,
+          "sd": 0.054686490508928674,
+          "ci95": [
+            0.06451876561074232,
+            0.09277280260767129
+          ]
+        },
+        "flag_agreement_pct": 41.66666666666667,
+        "sign_agreement_pct_nontrivial": 36.666666666666664,
+        "spearman_gap": -0.04362322867463185,
+        "n": 60
+      },
+      {
+        "generator": "aim",
+        "eps": 3.0,
+        "abs_err": {
+          "mean": 0.09314516129742072,
+          "sd": 0.05101981533438084,
+          "ci95": [
+            0.0799653454359629,
+            0.10632497715887854
+          ]
+        },
+        "flag_agreement_pct": 28.333333333333332,
+        "sign_agreement_pct_nontrivial": 15.0,
+        "spearman_gap": -0.8074465129202558,
+        "n": 60
+      },
+      {
+        "generator": "aim",
+        "eps": 10.0,
+        "abs_err": {
+          "mean": 0.06171161726594235,
+          "sd": 0.04595927715704598,
+          "ci95": [
+            0.04983907703651148,
+            0.07358415749537321
+          ]
+        },
+        "flag_agreement_pct": 56.666666666666664,
+        "sign_agreement_pct_nontrivial": 65.0,
+        "spearman_gap": 0.3035287579883302,
+        "n": 60
+      },
+      {
+        "generator": "bootstrap",
+        "eps": 0.0,
+        "abs_err": {
+          "mean": 0.009559487014949916,
+          "sd": 0.006077228506223443,
+          "ci95": [
+            0.007989572421275322,
+            0.01112940160862451
+          ]
+        },
+        "flag_agreement_pct": 98.33333333333333,
+        "sign_agreement_pct_nontrivial": 100.0,
+        "spearman_gap": 0.9723812170047237,
+        "n": 60
+      },
+      {
+        "generator": "dpctgan",
+        "eps": 1.0,
+        "abs_err": {
+          "mean": 0.16891489222403805,
+          "sd": 0.13144255346460373,
+          "ci95": [
+            0.13155933185106833,
+            0.20627045259700777
+          ]
+        },
+        "flag_agreement_pct": 31.666666666666664,
+        "sign_agreement_pct_nontrivial": 28.333333333333332,
+        "spearman_gap": NaN,
+        "n": 60
+      },
+      {
+        "generator": "dpctgan",
+        "eps": 10.0,
+        "abs_err": {
+          "mean": 0.0850917375873107,
+          "sd": 0.07812099597609413,
+          "ci95": [
+            0.06455086879920428,
+            0.10563260637541712
+          ]
+        },
+        "flag_agreement_pct": 46.666666666666664,
+        "sign_agreement_pct_nontrivial": 41.66666666666667,
+        "spearman_gap": NaN,
+        "n": 60
+      },
+      {
+        "generator": "mst",
+        "eps": 0.5,
+        "abs_err": {
+          "mean": 0.1304050508654282,
+          "sd": 0.09785170085741914,
+          "ci95": [
+            0.09991231429328296,
+            0.16089778743757344
+          ]
+        },
+        "flag_agreement_pct": 58.333333333333336,
+        "sign_agreement_pct_nontrivial": 55.00000000000001,
+        "spearman_gap": NaN,
+        "n": 60
+      },
+      {
+        "generator": "mst",
+        "eps": 1.0,
+        "abs_err": {
+          "mean": 0.12561802172393188,
+          "sd": 0.10810840447092285,
+          "ci95": [
+            0.09008367341059899,
+            0.1611523700372648
+          ]
+        },
+        "flag_agreement_pct": 55.00000000000001,
+        "sign_agreement_pct_nontrivial": 50.0,
+        "spearman_gap": NaN,
+        "n": 60
+      },
+      {
+        "generator": "mst",
+        "eps": 3.0,
+        "abs_err": {
+          "mean": 0.1491047335611085,
+          "sd": 0.09472947955080134,
+          "ci95": [
+            0.11796792844061216,
+            0.18024153868160486
+          ]
+        },
+        "flag_agreement_pct": 53.333333333333336,
+        "sign_agreement_pct_nontrivial": 56.666666666666664,
+        "spearman_gap": NaN,
+        "n": 60
+      },
+      {
+        "generator": "mst",
+        "eps": 10.0,
+        "abs_err": {
+          "mean": 0.14592468860615657,
+          "sd": 0.10353716275488667,
+          "ci95": [
+            0.11281189752703188,
+            0.17903747968528125
+          ]
+        },
+        "flag_agreement_pct": 55.00000000000001,
+        "sign_agreement_pct_nontrivial": 63.33333333333333,
+        "spearman_gap": NaN,
+        "n": 60
+      }
+    ],
+    "real_gaps": [
+      {
+        "model": "logreg",
+        "group": "age_65plus",
+        "mean": 0.096420285197492,
+        "std": 0.006938576779715209
+      },
+      {
+        "model": "logreg",
+        "group": "female",
+        "mean": -0.03293326062733739,
+        "std": 0.006928930129543227
+      },
+      {
+        "model": "logreg",
+        "group": "low_income",
+        "mean": 0.05717396948889859,
+        "std": 0.010437859791549061
+      },
+      {
+        "model": "mlp",
+        "group": "age_65plus",
+        "mean": 0.0972376074869179,
+        "std": 0.007484426971821083
+      },
+      {
+        "model": "mlp",
+        "group": "female",
+        "mean": -0.03147068526188734,
+        "std": 0.007241934593677195
+      },
+      {
+        "model": "mlp",
+        "group": "low_income",
+        "mean": 0.05748118709580001,
+        "std": 0.007237753736876913
+      }
+    ]
+  }
+}

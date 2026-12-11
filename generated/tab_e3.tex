@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\caption{E3: Can DP synthetic data replace the real audit set (AI Act Art.~4a(1)(a))? For each generator and budget $\varepsilon_{\mathrm{syn}}$: mean absolute error of the estimated subgroup AUROC gap (3 groups $\times$ 2 deployed models $\times$ 10 resamples), agreement with the real-data decision ``gap $>$ 0.02'' (\%), and Spearman correlation between real and synthetic gaps. The bootstrap row is the sampling-noise floor of a real audit set of the same size.}
+\label{tab:e3}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrcccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{Cohort B (Diabetes 130)} & \multicolumn{3}{c}{Cohort C (BRFSS 2015)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Generator & $\varepsilon_{\mathrm{syn}}$ & $|\hat\Delta-\Delta|$ & Flag agr. & $\rho_S$ & $|\hat\Delta-\Delta|$ & Flag agr. & $\rho_S$ \\
+\midrule
+Bootstrap (non-private) & -- & 0.014 & 76 & 0.75 & 0.010 & 98 & 0.97 \\
+\midrule
+MST & 10 & 0.179 & 48 & -- & 0.146 & 55 & -- \\
+MST & 3 & 0.192 & 53 & -- & 0.149 & 53 & -- \\
+MST & 1 & 0.156 & 42 & -- & 0.126 & 55 & -- \\
+MST & 0.5 & 0.096 & 47 & -- & 0.130 & 58 & -- \\
+\midrule
+AIM & 10 & 0.159 & 70 & -- & 0.062 & 57 & 0.30 \\
+AIM & 3 & 0.173 & 40 & -- & 0.093 & 28 & -0.81 \\
+AIM & 1 & 0.026 & 60 & -0.17 & 0.079 & 42 & -0.04 \\
+\midrule
+DP-CTGAN & 10 & 0.043 & 57 & 0.02 & 0.085 & 47 & -- \\
+DP-CTGAN & 1 & 0.268 & 55 & -- & 0.169 & 32 & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,13 @@
+E3 trains Non-DP logistic and MLP models on each experimental half and asks whether a synthetic audit set of the same size recovers the real subgroup AUROC gaps $\Delta_G$. Generators are a non-private bootstrap (the sampling-noise floor of any audit set of that size), MST and AIM (marginal-based DP) and DP-CTGAN (GAN-based DP). Every generator receives the public domain of each column. We report the mean absolute error $|\hat\Delta_G-\Delta_G|$ over three groups, two models and ten resamples, the agreement rate on the binary decision ``$\Delta_G>0.02$'', and the Spearman correlation between real and synthetic gaps (Table~\ref{tab:e3}, Figure~\ref{fig:e3}). A missing correlation means the synthetic gaps had no rank variation.
+
+The bootstrap floor is tight: mean absolute error \EthreeBBootErr{} on Cohort~B (flag agreement \EthreeBBootAgr\%, $\rho_S=\EthreeBBootRho$) and \EthreeCBootErr{} on Cohort~C (agreement \EthreeCBootAgr\%, $\rho_S=\EthreeCBootRho$). MST does not approach that floor. Its error stays between \EthreeBMSThalfErr{} and \EthreeBMSTtenErr{} on B and between \EthreeCMSToneErr{} and \EthreeCMSTtenErr{} on C, with flag agreement near 50\% and no usable rank correlation. AIM is closest on Cohort~B at $\varepsilon_{\mathrm{syn}}=1$ (error \EthreeBAIMoneErr{}, against a floor of \EthreeBBootErr), but the correlation is negative ($\rho_S=\EthreeBAIMoneRho$). On Cohort~C the best AIM setting is $\varepsilon_{\mathrm{syn}}=10$ (error \EthreeCAIMtenErr, $\rho_S=\EthreeCAIMtenRho$), still several times the bootstrap error. DP-CTGAN at $\varepsilon_{\mathrm{syn}}=10$ has a moderate error on Cohort~B (\EthreeBCTGANtenErr) and essentially no rank agreement ($\rho_S=\EthreeBCTGANtenRho$); at $\varepsilon_{\mathrm{syn}}=1$ the error rises to \EthreeBCTGANoneErr{} and \EthreeCCTGANoneErr.
+
+Low absolute error is therefore not evidence that bias detection ``can be effectively fulfilled'' with synthetic data. A controller who reports only the mean error would miss cases in which the ordering of subgroup gaps is lost. Across both cohorts and every budget tested, no generator matches the bootstrap floor on magnitude and on rank together.
+
+\input{generated/tab_e3.tex}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{generated/fig_e3.pdf}
+\caption{Mean absolute error of the estimated subgroup AUROC gap as a function of the synthetic-data privacy budget. The dotted line is the bootstrap sampling-noise floor.}
+\label{fig:e3}
+\end{figure*}

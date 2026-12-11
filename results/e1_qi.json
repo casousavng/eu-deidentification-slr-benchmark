@@ -1,0 +1,271 @@
+{
+  "B_diabetes130": {
+    "n_records": 69569,
+    "by_m": [
+      {
+        "m": 2,
+        "qis": [
+          "age",
+          "gender"
+        ],
+        "uniqueness_pct": 0.0,
+        "mean_prosecutor_risk": 0.000287484368037488,
+        "k5_suppression_pct": 0.0
+      },
+      {
+        "m": 3,
+        "qis": [
+          "age",
+          "gender",
+          "race"
+        ],
+        "uniqueness_pct": 0.00431226552056232,
+        "mean_prosecutor_risk": 0.0013942991849818166,
+        "k5_suppression_pct": 0.03306070232431112
+      },
+      {
+        "m": 4,
+        "qis": [
+          "age",
+          "gender",
+          "race",
+          "admission_type_id"
+        ],
+        "uniqueness_pct": 0.08193304489068406,
+        "mean_prosecutor_risk": 0.006684011556871595,
+        "k5_suppression_pct": 0.3837916313300464
+      },
+      {
+        "m": 5,
+        "qis": [
+          "age",
+          "gender",
+          "race",
+          "admission_type_id",
+          "diag_1"
+        ],
+        "uniqueness_pct": 13.110724604349638,
+        "mean_prosecutor_risk": 0.23555031695151576,
+        "k5_suppression_pct": 29.816441231008064
+      },
+      {
+        "m": 6,
+        "qis": [
+          "age",
+          "gender",
+          "race",
+          "admission_type_id",
+          "diag_1",
+          "diag_2"
+        ],
+        "uniqueness_pct": 56.783912374764625,
+        "mean_prosecutor_risk": 0.6823153991001739,
+        "k5_suppression_pct": 79.54692463597291
+      },
+      {
+        "m": 7,
+        "qis": [
+          "age",
+          "gender",
+          "race",
+          "admission_type_id",
+          "diag_1",
+          "diag_2",
+          "diag_3"
+        ],
+        "uniqueness_pct": 86.30280728485388,
+        "mean_prosecutor_risk": 0.9125616294613981,
+        "k5_suppression_pct": 96.73705242277451
+      }
+    ],
+    "sampling_fraction_qis": [
+      "age",
+      "gender",
+      "race",
+      "admission_type_id",
+      "diag_1",
+      "diag_2"
+    ],
+    "by_fraction": [
+      {
+        "fraction": 0.01,
+        "n": 695,
+        "sample_uniqueness_pct": 98.27338129496403,
+        "sample_uniques_also_population_unique_pct": 60.76134699853587
+      },
+      {
+        "fraction": 0.05,
+        "n": 3478,
+        "sample_uniqueness_pct": 88.95917193789535,
+        "sample_uniques_also_population_unique_pct": 63.574660633484164
+      },
+      {
+        "fraction": 0.1,
+        "n": 6956,
+        "sample_uniqueness_pct": 82.74870615296147,
+        "sample_uniques_also_population_unique_pct": 68.01598332175122
+      },
+      {
+        "fraction": 0.25,
+        "n": 17392,
+        "sample_uniqueness_pct": 73.5855565777369,
+        "sample_uniques_also_population_unique_pct": 77.26207219878106
+      },
+      {
+        "fraction": 0.5,
+        "n": 34784,
+        "sample_uniqueness_pct": 65.15351885924564,
+        "sample_uniques_also_population_unique_pct": 86.90817632264043
+      },
+      {
+        "fraction": 1.0,
+        "n": 69569,
+        "sample_uniqueness_pct": 56.783912374764625,
+        "sample_uniques_also_population_unique_pct": 100.0
+      }
+    ]
+  },
+  "C_brfss2015": {
+    "n_records": 253680,
+    "by_m": [
+      {
+        "m": 2,
+        "qis": [
+          "Age",
+          "Sex"
+        ],
+        "uniqueness_pct": 0.0,
+        "mean_prosecutor_risk": 0.00010249132765689057,
+        "k5_suppression_pct": 0.0
+      },
+      {
+        "m": 3,
+        "qis": [
+          "Age",
+          "Sex",
+          "Income"
+        ],
+        "uniqueness_pct": 0.0,
+        "mean_prosecutor_risk": 0.0008199306212551246,
+        "k5_suppression_pct": 0.0
+      },
+      {
+        "m": 4,
+        "qis": [
+          "Age",
+          "Sex",
+          "Income",
+          "Education"
+        ],
+        "uniqueness_pct": 0.024440239672027752,
+        "mean_prosecutor_risk": 0.004446546830652791,
+        "k5_suppression_pct": 0.10170293282876064
+      },
+      {
+        "m": 5,
+        "qis": [
+          "Age",
+          "Sex",
+          "Income",
+          "Education",
+          "BMI"
+        ],
+        "uniqueness_pct": 2.948202459791864,
+        "mean_prosecutor_risk": 0.0979028697571744,
+        "k5_suppression_pct": 11.08956165247556
+      },
+      {
+        "m": 6,
+        "qis": [
+          "Age",
+          "Sex",
+          "Income",
+          "Education",
+          "BMI",
+          "GenHlth"
+        ],
+        "uniqueness_pct": 11.339877010406811,
+        "mean_prosecutor_risk": 0.2414459161147903,
+        "k5_suppression_pct": 32.219331441185744
+      },
+      {
+        "m": 7,
+        "qis": [
+          "Age",
+          "Sex",
+          "Income",
+          "Education",
+          "BMI",
+          "GenHlth",
+          "PhysHlth"
+        ],
+        "uniqueness_pct": 32.68882056133712,
+        "mean_prosecutor_risk": 0.4528342794071271,
+        "k5_suppression_pct": 55.301561021759696
+      },
+      {
+        "m": 8,
+        "qis": [
+          "Age",
+          "Sex",
+          "Income",
+          "Education",
+          "BMI",
+          "GenHlth",
+          "PhysHlth",
+          "MentHlth"
+        ],
+        "uniqueness_pct": 47.60052034058656,
+        "mean_prosecutor_risk": 0.5804951119520656,
+        "k5_suppression_pct": 66.51490066225166
+      }
+    ],
+    "sampling_fraction_qis": [
+      "Age",
+      "Sex",
+      "Income",
+      "Education",
+      "BMI",
+      "GenHlth",
+      "PhysHlth"
+    ],
+    "by_fraction": [
+      {
+        "fraction": 0.01,
+        "n": 2536,
+        "sample_uniqueness_pct": 89.39274447949526,
+        "sample_uniques_also_population_unique_pct": 36.78870754300838
+      },
+      {
+        "fraction": 0.05,
+        "n": 12684,
+        "sample_uniqueness_pct": 72.42983286029644,
+        "sample_uniques_also_population_unique_pct": 45.379340372265155
+      },
+      {
+        "fraction": 0.1,
+        "n": 25368,
+        "sample_uniqueness_pct": 62.551245663828446,
+        "sample_uniques_also_population_unique_pct": 51.833879505923875
+      },
+      {
+        "fraction": 0.25,
+        "n": 63420,
+        "sample_uniqueness_pct": 50.047303689687794,
+        "sample_uniques_also_population_unique_pct": 65.34341524889729
+      },
+      {
+        "fraction": 0.5,
+        "n": 126840,
+        "sample_uniqueness_pct": 40.95553453169347,
+        "sample_uniques_also_population_unique_pct": 79.48332948332948
+      },
+      {
+        "fraction": 1.0,
+        "n": 253680,
+        "sample_uniqueness_pct": 32.68882056133712,
+        "sample_uniques_also_population_unique_pct": 100.0
+      }
+    ]
+  }
+}

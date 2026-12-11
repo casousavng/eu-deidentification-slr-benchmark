@@ -1,0 +1,10 @@
+{
+  "identified": 13063,
+  "after_dedup_approx": 13043,
+  "screen_include": 584,
+  "screen_uncertain": 0,
+  "screen_exclude": 12479,
+  "included_unique": 576,
+  "pair_queries": 118,
+  "search_date": "2026-12-11"
+}
